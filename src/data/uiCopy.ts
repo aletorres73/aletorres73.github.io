@@ -71,8 +71,11 @@ export const uiCopy = {
       en: 'Illustrative preview with sample data · Captures & video coming soon',
     },
     mediaGalleryLabel: { es: 'Capturas y demostración', en: 'Captures & walkthrough' },
-    openFullscreen: { es: 'Ampliar', en: 'Expand' },
+    openFullscreen: { es: 'Ver imagen completa', en: 'View full image' },
     closeFullscreen: { es: 'Cerrar', en: 'Close' },
+    zoomIn: { es: 'Acercar', en: 'Zoom in' },
+    zoomOut: { es: 'Alejar', en: 'Zoom out' },
+    resetZoom: { es: 'Ajustar', en: 'Fit' },
   },
   servicesSection: {
     title: { es: 'Servicios', en: 'Services' },

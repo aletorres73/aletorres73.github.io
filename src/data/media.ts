@@ -41,7 +41,60 @@ import type { MediaItem } from '../types/portfolio'
 export const projectMedia: Record<string, MediaItem[]> = {
   'wholesale-suite': [],
   documed: [],
-  'retail-pos': [],
+  'retail-pos': [
+    {
+      type: 'image',
+      src: 'media/retail-pos/web/caja-web.png',
+      alt: {
+        es: 'Terminal de venta web con lector de códigos y atajos rápidos',
+        en: 'Web POS checkout terminal with barcode scanner and keyboard shortcuts',
+      },
+      caption: {
+        es: 'Mostrador web con lector de códigos, multiplicador rápido y asignación de cliente de cuenta corriente.',
+        en: 'Fast web checkout with barcode scanning, quick quantity multiplier, and customer credit assignment.',
+      },
+      device: 'browser',
+    },
+    {
+      type: 'image',
+      src: 'media/retail-pos/web/stock.png',
+      alt: {
+        es: 'Control de inventario con filtros de rotación y alertas de reposición',
+        en: 'Inventory control with turnover filters and restock alerts',
+      },
+      caption: {
+        es: 'Control de stock con clasificación por rotación, márgenes, vencimientos y alertas de reposición.',
+        en: 'Inventory tracking with turnover tiers, profit margins, expiry alerts, and restock guidance.',
+      },
+      device: 'browser',
+    },
+    {
+      type: 'image',
+      src: 'media/retail-pos/web/estado-caja.png',
+      alt: {
+        es: 'Estado de resultados y flujo de caja del período',
+        en: 'Period profit-and-loss statement and cashflow dashboard',
+      },
+      caption: {
+        es: 'Estado de resultados (ventas, CMV, gastos y ganancia neta) junto al desglose de ingresos y egresos.',
+        en: 'Income statement (sales, COGS, operating expenses, and net profit) alongside cashflow breakdowns.',
+      },
+      device: 'browser',
+    },
+    {
+      type: 'image',
+      src: 'media/retail-pos/web/pedidos.png',
+      alt: {
+        es: 'Historial de pedidos y ventas con filtros por estado de cobro y retiro',
+        en: 'Order and sales history with payment and pickup status filters',
+      },
+      caption: {
+        es: 'Consulta histórica de ventas con filtros por estado de cobro, retiro, cliente y medio de pago.',
+        en: 'Historical sales log filterable by payment status, pickup, customer, and payment method.',
+      },
+      device: 'browser',
+    },
+  ],
   'mdc-sales': [],
   'pilates-studio': [],
 }
