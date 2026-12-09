@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { projects } from '../data/projects'
@@ -74,45 +74,11 @@ export function HomePage() {
                 </a>
               </div>
             </div>
-
-            <div className="lg:col-span-5">
-              <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-2.5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-muted)]">
-                  {t(uiCopy.hero.quickIndexLabel)}
-                </span>
-                <span className="font-mono text-[11px] text-[var(--color-ink-muted)]">
-                  0{projects.length}
-                </span>
-              </div>
-              <ul className="divide-y divide-[var(--color-line)] border-b border-[var(--color-line)]">
-                {projects.map((project) => (
-                  <li key={project.slug}>
-                    <Link
-                      to={`/proyecto/${project.slug}`}
-                      className="group flex items-start justify-between gap-4 py-3 transition-colors"
-                    >
-                      <div className="flex min-w-0 items-baseline gap-3">
-                        <span className="font-mono text-[11px] text-[var(--color-ink-muted)]">
-                          {project.index}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-accent)]">
-                            {t(project.name)}
-                          </p>
-                          <p className="truncate text-xs text-[var(--color-ink-muted)]">
-                            {t(project.sector)}
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-ink-muted)] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-accent)]" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </section>
+
+      <AboutSection />
 
       {/* Projects */}
       <section id="proyectos" className="scroll-mt-20 border-t border-[var(--color-line)] py-16 sm:py-20">
@@ -132,11 +98,10 @@ export function HomePage() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveFilter(key)}
-                    className={`cursor-pointer rounded-sm border px-3 py-1.5 font-mono text-xs transition-colors ${
-                      selected
-                        ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
-                        : 'border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-secondary)] hover:border-[var(--color-ink)]'
-                    }`}
+                    className={`cursor-pointer rounded-sm border px-3 py-1.5 font-mono text-xs transition-colors ${selected
+                      ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
+                      : 'border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-secondary)] hover:border-[var(--color-ink)]'
+                      }`}
                   >
                     {t(getFilterLabel(key))}
                   </button>
@@ -155,7 +120,6 @@ export function HomePage() {
 
       <ServicesSection />
       <TestimonialsSection />
-      <AboutSection />
       <ContactSection />
     </>
   )

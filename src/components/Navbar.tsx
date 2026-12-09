@@ -12,9 +12,9 @@ export function Navbar() {
   const navigate = useNavigate()
 
   const navItems = [
+    { id: 'sobre-mi', label: t(uiCopy.nav.about) },
     { id: 'proyectos', label: t(uiCopy.nav.projects) },
     { id: 'servicios', label: t(uiCopy.nav.services) },
-    { id: 'sobre-mi', label: t(uiCopy.nav.about) },
     { id: 'contacto', label: t(uiCopy.nav.contact) },
   ]
 
@@ -79,22 +79,20 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLang('es')}
-              className={`cursor-pointer rounded-[2px] px-2 py-1 transition-colors ${
-                lang === 'es'
+              className={`cursor-pointer rounded-[2px] px-2 py-1 transition-colors ${lang === 'es'
                   ? 'bg-[var(--color-ink)] text-[var(--color-paper)]'
                   : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
-              }`}
+                }`}
             >
               ES
             </button>
             <button
               type="button"
               onClick={() => setLang('en')}
-              className={`cursor-pointer rounded-[2px] px-2 py-1 transition-colors ${
-                lang === 'en'
+              className={`cursor-pointer rounded-[2px] px-2 py-1 transition-colors ${lang === 'en'
                   ? 'bg-[var(--color-ink)] text-[var(--color-paper)]'
                   : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
-              }`}
+                }`}
             >
               EN
             </button>
