@@ -10,6 +10,7 @@ export const siteConfig = {
     monogram: 'AT',
     /** Ruta relativa en public/ (ej: 'logo.svg') si se agrega logo propio */
     logoPath: null as string | null,
+    profilePhoto: 'media/profile/alejandro-torres.webp',
     role: {
       es: 'Desarrollador de Software · Mobile, Web & Desktop',
       en: 'Software Developer · Mobile, Web & Desktop',

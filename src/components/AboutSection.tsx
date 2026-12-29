@@ -17,11 +17,26 @@ export function AboutSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left: Story, personality traits & CV/Social CTAs */}
           <div className="lg:col-span-5">
-            <h2 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
-              {t(uiCopy.aboutSection.title)}
-            </h2>
+            <div className="flex items-center gap-4 sm:gap-5">
+              <img
+                src={publicAsset(siteConfig.brand.profilePhoto)}
+                alt={siteConfig.brand.name}
+                width={88}
+                height={88}
+                loading="lazy"
+                className="h-20 w-20 shrink-0 rounded-full border border-[var(--color-line-strong)] object-cover object-top shadow-sm sm:h-24 sm:w-24"
+              />
+              <div>
+                <h2 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
+                  {t(uiCopy.aboutSection.title)}
+                </h2>
+                <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)] sm:text-sm">
+                  {siteConfig.brand.name} · {t(siteConfig.brand.location)}
+                </p>
+              </div>
+            </div>
 
-            <p className="mt-5 text-lg leading-snug font-medium text-[var(--color-ink)]">
+            <p className="mt-6 text-lg leading-snug font-medium text-[var(--color-ink)]">
               {t(uiCopy.aboutSection.lead)}
             </p>
 
