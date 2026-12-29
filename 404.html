@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alejandro Torres — Software Developer</title>
+    <script>
+      var firstSegment = window.location.pathname.split('/').filter(Boolean)[0] || ''
+      var appRoutes = ['sobre-mi', 'proyectos', 'servicios', 'contacto', 'proyecto', 'project']
+      var pathSegmentsToKeep =
+        window.location.hostname.endsWith('.github.io') &&
+        firstSegment !== '' &&
+        appRoutes.indexOf(firstSegment) === -1
+          ? 1
+          : 0
+      var l = window.location
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?/' +
+          l.pathname
+            .slice(1)
+            .split('/')
+            .slice(pathSegmentsToKeep)
+            .join('/')
+            .replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+      )
+    </script>
+  </head>
+  <body></body>
+</html>
