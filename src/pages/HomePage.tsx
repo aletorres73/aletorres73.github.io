@@ -1,49 +1,35 @@
-import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import { ArrowDownRight, ArrowUpRight, Briefcase, Code2, Download, MapPin } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { motion } from 'motion/react'
+import { ArrowRight, ArrowUpRight, Briefcase, Code2, Download, MapPin } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-import { projects } from '../data/projects'
 import { siteConfig, buildWhatsAppUrl, publicAsset } from '../data/siteConfig'
-import { filterOrder, getFilterLabel, uiCopy, type FilterKey } from '../data/uiCopy'
+import { uiCopy } from '../data/uiCopy'
 import { ProductionBench } from '../components/ProductionBench'
-import { ProjectCard } from '../components/ProjectCard'
-import { AboutSection } from '../components/AboutSection'
-import { ServicesSection } from '../components/ServicesSection'
-import { TestimonialsSection } from '../components/TestimonialsSection'
-import { ContactSection } from '../components/ContactSection'
+import { ViewStepper } from '../components/PageTransition'
 import { GitHubIcon, LinkedInIcon } from '../components/SocialIcons'
+import { revealItem, staggerContainer } from '../lib/motion'
 
 export function HomePage() {
   const { t } = useLanguage()
-  const [activeFilter, setActiveFilter] = useState<FilterKey>('all')
-  const location = useLocation()
-
-  useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '')
-      const el = document.getElementById(id)
-      if (el) {
-        window.setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60)
-      }
-    }
-  }, [location.hash])
-
-  const filteredProjects =
-    activeFilter === 'all'
-      ? projects
-      : projects.filter((p) => p.categories.includes(activeFilter))
-
   const waHref = buildWhatsAppUrl(t(uiCopy.hero.whatsappGreeting))
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-lab-grid relative border-b border-[var(--color-line)] py-14 sm:py-20 lg:py-24">
+      {/* Focused Hero Stage */}
+      <section className="bg-lab-grid relative py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12"
+          >
             {/* Left narrative & CTAs */}
             <div className="lg:col-span-7">
-              <div className="animate-enter flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--color-ink-secondary)]">
+              <motion.div
+                variants={revealItem}
+                className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--color-ink-secondary)]"
+              >
                 <span className="inline-flex items-center gap-2 font-medium text-[var(--color-ink)]">
                   <span className="animate-signal h-2 w-2 rounded-full bg-[var(--color-signal)]" />
                   {t(siteConfig.brand.availability)}
@@ -52,37 +38,49 @@ export function HomePage() {
                   <MapPin className="h-3.5 w-3.5 text-[var(--color-accent)]" />
                   {t(siteConfig.brand.location)}
                 </span>
-              </div>
+              </motion.div>
 
-              <h1 className="animate-enter-delay-1 mt-6 max-w-2xl font-display text-4xl leading-[1.06] font-bold text-[var(--color-ink)] sm:text-5xl lg:text-[3.35rem]">
+              <motion.h1
+                variants={revealItem}
+                className="mt-6 max-w-2xl font-display text-4xl leading-[1.06] font-bold text-[var(--color-ink)] sm:text-5xl lg:text-[3.35rem]"
+              >
                 {t(uiCopy.hero.headline)}
-              </h1>
+              </motion.h1>
 
-              <p className="animate-enter-delay-2 mt-5 max-w-xl text-base leading-relaxed text-[var(--color-ink-secondary)] sm:text-lg">
+              <motion.p
+                variants={revealItem}
+                className="mt-5 max-w-xl text-base leading-relaxed text-[var(--color-ink-secondary)] sm:text-lg"
+              >
                 {t(uiCopy.hero.subheadline)}
-              </p>
+              </motion.p>
 
               {/* Primary CTAs */}
-              <div className="animate-enter-delay-2 mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#proyectos"
-                  className="inline-flex items-center gap-2 rounded-sm bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-hover)]"
+              <motion.div
+                variants={revealItem}
+                className="mt-8 flex flex-wrap items-center gap-3"
+              >
+                <Link
+                  to="/proyectos"
+                  className="group inline-flex items-center gap-2 rounded-sm bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-accent-ink)] transition-all duration-200 hover:bg-[var(--color-accent-hover)] active:scale-[0.985]"
                 >
                   {t(uiCopy.hero.primaryCta)}
-                  <ArrowDownRight className="h-4 w-4" />
-                </a>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
 
-                <a
-                  href="#contacto"
-                  className="inline-flex items-center gap-2 rounded-sm border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-5 py-3 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                <Link
+                  to="/contacto"
+                  className="group inline-flex items-center gap-2 rounded-sm border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-5 py-3 text-sm font-medium text-[var(--color-ink)] transition-all duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] active:scale-[0.985]"
                 >
                   {t(uiCopy.hero.secondaryCta)}
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </motion.div>
 
               {/* Direct social & bilingual CV strip */}
-              <div className="animate-enter-delay-2 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--color-ink-secondary)]">
+              <motion.div
+                variants={revealItem}
+                className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--color-ink-secondary)]"
+              >
                 <a
                   href={siteConfig.contact.linkedinUrl}
                   target="_blank"
@@ -120,19 +118,27 @@ export function HomePage() {
                   <Download className="h-3 w-3 text-[var(--color-accent)]" />
                   CV (EN)
                 </a>
-              </div>
+              </motion.div>
             </div>
 
-            {/* Right interactive 5-project preview */}
-            <div className="animate-enter-delay-2 lg:col-span-5">
+            {/* Right interactive 5-project oscilloscope readout */}
+            <motion.div variants={revealItem} className="lg:col-span-5">
               <ProductionBench />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Two clear conversion paths: Engineering Teams & Custom Business Projects */}
-          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-16">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-14"
+          >
             {/* Path 1: Engineering Teams */}
-            <div className="flex flex-col justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-line-strong)]">
+            <motion.div
+              variants={revealItem}
+              className="flex flex-col justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-line-strong)]"
+            >
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-signal)]">
                   <Code2 className="h-4 w-4" />
@@ -147,10 +153,17 @@ export function HomePage() {
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[var(--color-line)] pt-4">
+                <Link
+                  to="/sobre-mi"
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--color-surface-raised)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)]"
+                >
+                  {t(uiCopy.nav.about)}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
                 <a
                   href={publicAsset(siteConfig.cv.es)}
                   download
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--color-surface-raised)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)]"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-line)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:border-[var(--color-line-strong)] hover:text-[var(--color-ink)]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   CV (ES)
@@ -158,7 +171,7 @@ export function HomePage() {
                 <a
                   href={publicAsset(siteConfig.cv.en)}
                   download
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--color-surface-raised)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)]"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-line)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:border-[var(--color-line-strong)] hover:text-[var(--color-ink)]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   CV (EN)
@@ -172,20 +185,14 @@ export function HomePage() {
                   <GitHubIcon className="h-3.5 w-3.5" />
                   GitHub
                 </a>
-                <a
-                  href={siteConfig.contact.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-line)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:border-[var(--color-line-strong)] hover:text-[var(--color-ink)]"
-                >
-                  <LinkedInIcon className="h-3.5 w-3.5" />
-                  LinkedIn
-                </a>
               </div>
-            </div>
+            </motion.div>
 
             {/* Path 2: Businesses & Custom Projects */}
-            <div className="flex flex-col justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-line-strong)]">
+            <motion.div
+              variants={revealItem}
+              className="flex flex-col justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-line-strong)]"
+            >
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-accent)]">
                   <Briefcase className="h-4 w-4" />
@@ -200,13 +207,19 @@ export function HomePage() {
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[var(--color-line)] pt-4">
-                <a
-                  href="#proyectos"
+                <Link
+                  to="/proyectos"
                   className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--color-surface-raised)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)]"
                 >
                   {t(uiCopy.hero.audienceCards.clients.casesCta)}
-                  <ArrowDownRight className="h-3.5 w-3.5" />
-                </a>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  to="/servicios"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-line)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:border-[var(--color-line-strong)] hover:text-[var(--color-ink)]"
+                >
+                  {t(uiCopy.nav.services)}
+                </Link>
                 <a
                   href={waHref}
                   target="_blank"
@@ -217,71 +230,14 @@ export function HomePage() {
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
-      <AboutSection />
-
-      {/* Production Projects */}
-      <section id="proyectos" className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-ground)] py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
-                {t(uiCopy.projectsSection.title)}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-secondary)]">
-                {t(uiCopy.projectsSection.subtitle)}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Project filters">
-              {filterOrder.map((key) => {
-                const selected = activeFilter === key
-                const count =
-                  key === 'all'
-                    ? projects.length
-                    : projects.filter((p) => p.categories.includes(key)).length
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActiveFilter(key)}
-                    className={`cursor-pointer rounded-sm border px-3.5 py-2 text-xs font-medium transition-colors ${
-                      selected
-                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] font-semibold text-[var(--color-accent-ink)]'
-                        : 'border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-secondary)] hover:border-[var(--color-line-strong)] hover:text-[var(--color-ink)]'
-                    }`}
-                  >
-                    <span>{t(getFilterLabel(key))}</span>
-                    <span
-                      className={`ml-1.5 font-mono text-[11px] tabular-nums ${
-                        selected ? 'text-[var(--color-accent-ink)]/75' : 'text-[var(--color-ink-muted)]'
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="mt-10 space-y-6">
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ServicesSection />
-      <TestimonialsSection />
-      <ContactSection />
+      <ViewStepper
+        next={{ to: '/sobre-mi', label: uiCopy.nav.about }}
+      />
     </>
   )
 }

@@ -32,6 +32,11 @@
     background-color: var(--color-ground);
     color: var(--color-ink);
     color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1,

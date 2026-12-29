@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Layers } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { projectMedia } from '../data/media'
 import { publicAsset } from '../data/siteConfig'
 import { uiCopy } from '../data/uiCopy'
+import { EASE_PRECISION } from '../lib/motion'
 import type { DeviceFrame, Project } from '../types/portfolio'
 import { ProjectMockup } from './ProjectMockup'
 
@@ -117,22 +119,30 @@ export function ProjectCard({ project }: ProjectCardProps) {
   })
 
   const [activeSlide, setActiveSlide] = useState(0)
+  const [slideDir, setSlideDir] = useState(1)
   const safeIndex = slides.length > 0 ? activeSlide % slides.length : 0
   const currentSlide = slides[safeIndex]
   const nextSlide = slides.length > 1 ? slides[(safeIndex + 1) % slides.length] : undefined
 
   const handlePrev = () => {
+    setSlideDir(-1)
     setActiveSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1))
   }
 
   const handleNext = () => {
+    setSlideDir(1)
     setActiveSlide((prev) => (prev + 1) % slides.length)
+  }
+
+  const handleSelectSlide = (idx: number) => {
+    setSlideDir(idx >= safeIndex ? 1 : -1)
+    setActiveSlide(idx)
   }
 
   const primaryHighlight = project.highlightMetrics[0]
 
   return (
-    <article className="group grid grid-cols-1 overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] transition-colors duration-200 hover:border-[var(--color-line-strong)] lg:grid-cols-12">
+    <article className="group grid grid-cols-1 overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] transition-all duration-200 hover:border-[var(--color-line-strong)] lg:grid-cols-12">
       <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-line)] pb-4">
@@ -220,13 +230,29 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 </div>
               )}
 
-              <div className="relative transition-transform duration-300 ease-out group-hover:-translate-y-1">
-                <CardPreviewFrame
-                  device={currentSlide.device}
-                  src={currentSlide.src}
-                  alt={currentSlide.alt}
-                />
-              </div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={`${safeIndex}-${currentSlide.src}`}
+                  initial={{ opacity: 0, x: slideDir * 16 }}
+                  animate={{
+                    opacity: 1,
+                    x: 0,
+                    transition: { duration: 0.24, ease: EASE_PRECISION },
+                  }}
+                  exit={{
+                    opacity: 0,
+                    x: slideDir * -14,
+                    transition: { duration: 0.14, ease: EASE_PRECISION },
+                  }}
+                  className="relative transition-transform duration-300 ease-out group-hover:-translate-y-1"
+                >
+                  <CardPreviewFrame
+                    device={currentSlide.device}
+                    src={currentSlide.src}
+                    alt={currentSlide.alt}
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
           </Link>
 
@@ -248,7 +274,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => setActiveSlide(idx)}
+                      onClick={() => handleSelectSlide(idx)}
                       aria-label={`${idx + 1} / ${slides.length}`}
                       className={`h-1.5 cursor-pointer rounded-full transition-all ${
                         idx === safeIndex

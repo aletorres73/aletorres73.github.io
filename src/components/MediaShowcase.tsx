@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import {
   ChevronLeft,
   ChevronRight,
@@ -13,6 +14,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { projectMedia } from '../data/media'
 import { publicAsset } from '../data/siteConfig'
 import { uiCopy } from '../data/uiCopy'
+import { EASE_PRECISION } from '../lib/motion'
 import type { DeviceFrame, MediaItem } from '../types/portfolio'
 import { ProjectMockup } from './ProjectMockup'
 
@@ -58,11 +60,13 @@ export function MediaShowcase({ slug }: MediaShowcaseProps) {
   const { t } = useLanguage()
   const items: MediaItem[] = projectMedia[slug] ?? []
   const [activeIndex, setActiveIndex] = useState(0)
+  const [slideDir, setSlideDir] = useState(1)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [zoom, setZoom] = useState(1)
 
   useEffect(() => {
     setActiveIndex(0)
+    setSlideDir(1)
     setLightboxOpen(false)
     setZoom(1)
   }, [slug])
@@ -79,11 +83,13 @@ export function MediaShowcase({ slug }: MediaShowcaseProps) {
 
   const goPrev = useCallback(() => {
     setZoom(1)
+    setSlideDir(-1)
     setActiveIndex((i) => (i === 0 ? items.length - 1 : i - 1))
   }, [items.length])
 
   const goNext = useCallback(() => {
     setZoom(1)
+    setSlideDir(1)
     setActiveIndex((i) => (i === items.length - 1 ? 0 : i + 1))
   }, [items.length])
 
@@ -146,56 +152,73 @@ export function MediaShowcase({ slug }: MediaShowcaseProps) {
   return (
     <div className="space-y-4">
       <div className="overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-4 sm:p-8">
-        <FrameWrapper device={current.device}>
-          {current.type === 'image' && (
-            <div className="group relative bg-[#0B0E10]">
-              <button
-                type="button"
-                onClick={openLightbox}
-                aria-label={t(uiCopy.projectDetail.openFullscreen)}
-                className="block w-full cursor-zoom-in text-left"
-              >
-                <img
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`${slug}-${safeIndex}`}
+            initial={{ opacity: 0, x: slideDir * 18 }}
+            animate={{
+              opacity: 1,
+              x: 0,
+              transition: { duration: 0.26, ease: EASE_PRECISION },
+            }}
+            exit={{
+              opacity: 0,
+              x: slideDir * -14,
+              transition: { duration: 0.14, ease: EASE_PRECISION },
+            }}
+          >
+            <FrameWrapper device={current.device}>
+              {current.type === 'image' && (
+                <div className="group relative bg-[#0B0E10]">
+                  <button
+                    type="button"
+                    onClick={openLightbox}
+                    aria-label={t(uiCopy.projectDetail.openFullscreen)}
+                    className="block w-full cursor-zoom-in text-left"
+                  >
+                    <img
+                      src={publicAsset(current.src)}
+                      alt={t(current.alt)}
+                      className="mx-auto max-h-[540px] w-full object-contain transition-opacity duration-200 group-hover:opacity-95"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={openLightbox}
+                    aria-label={t(uiCopy.projectDetail.openFullscreen)}
+                    className="absolute right-3 bottom-3 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[var(--color-line-strong)] bg-[var(--color-ground)]/90 px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                  >
+                    <Expand className="h-3.5 w-3.5" />
+                    {t(uiCopy.projectDetail.openFullscreen)}
+                  </button>
+                </div>
+              )}
+
+              {current.type === 'video' && (
+                <video
+                  key={current.src}
                   src={publicAsset(current.src)}
-                  alt={t(current.alt)}
-                  className="mx-auto max-h-[540px] w-full object-contain transition-opacity duration-200 group-hover:opacity-95"
+                  poster={current.poster ? publicAsset(current.poster) : undefined}
+                  controls
+                  playsInline
+                  className="mx-auto max-h-[540px] w-full bg-black object-contain"
                 />
-              </button>
-              <button
-                type="button"
-                onClick={openLightbox}
-                aria-label={t(uiCopy.projectDetail.openFullscreen)}
-                className="absolute right-3 bottom-3 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[var(--color-line-strong)] bg-[var(--color-ground)]/90 px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              >
-                <Expand className="h-3.5 w-3.5" />
-                {t(uiCopy.projectDetail.openFullscreen)}
-              </button>
-            </div>
-          )}
+              )}
 
-          {current.type === 'video' && (
-            <video
-              key={current.src}
-              src={publicAsset(current.src)}
-              poster={current.poster ? publicAsset(current.poster) : undefined}
-              controls
-              playsInline
-              className="mx-auto max-h-[540px] w-full bg-black object-contain"
-            />
-          )}
-
-          {current.type === 'embed' && (
-            <div className="aspect-video w-full bg-black">
-              <iframe
-                src={current.url}
-                title={t(current.title)}
-                className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          )}
-        </FrameWrapper>
+              {current.type === 'embed' && (
+                <div className="aspect-video w-full bg-black">
+                  <iframe
+                    src={current.url}
+                    title={t(current.title)}
+                    className="h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              )}
+            </FrameWrapper>
+          </motion.div>
+        </AnimatePresence>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-ink-secondary)]">
           <p className="min-w-0 flex-1 text-center sm:text-left">{getItemLabel(current)}</p>
@@ -216,7 +239,10 @@ export function MediaShowcase({ slug }: MediaShowcaseProps) {
                 <button
                   key={idx}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => {
+                    setSlideDir(idx >= safeIndex ? 1 : -1)
+                    setActiveIndex(idx)
+                  }}
                   className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-sm border transition-all ${
                     isActive
                       ? 'border-[var(--color-accent)] ring-1 ring-[var(--color-accent)]'
@@ -260,13 +286,17 @@ export function MediaShowcase({ slug }: MediaShowcaseProps) {
         </div>
       )}
 
-      {lightboxOpen && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col bg-[#080A0C]/95 text-[var(--color-ink)]"
-          onClick={() => setLightboxOpen(false)}
-          role="dialog"
-          aria-modal="true"
-        >
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.2, ease: EASE_PRECISION } }}
+            exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_PRECISION } }}
+            className="fixed inset-0 z-50 flex flex-col bg-[#080A0C]/95 text-[var(--color-ink)] backdrop-blur-sm"
+            onClick={() => setLightboxOpen(false)}
+            role="dialog"
+            aria-modal="true"
+          >
           {/* Top toolbar */}
           <div
             className="flex items-center justify-between gap-4 border-b border-[var(--color-line)] px-4 py-3 sm:px-6"
@@ -459,8 +489,9 @@ export function MediaShowcase({ slug }: MediaShowcaseProps) {
               })}
             </div>
           )}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -1,19 +1,16 @@
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Cpu, Mail, MessageSquare } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { getProjectBySlug, projects } from '../data/projects'
 import { buildMailtoUrl, buildWhatsAppUrl } from '../data/siteConfig'
 import { uiCopy } from '../data/uiCopy'
+import { revealSubtle, staggerFastContainer } from '../lib/motion'
 import { MediaShowcase } from '../components/MediaShowcase'
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const { lang, t } = useLanguage()
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  }, [slug])
 
   const project = slug ? getProjectBySlug(slug) : undefined
 
@@ -50,29 +47,40 @@ export function ProjectDetailPage() {
     <article className="py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <Link
-          to="/#proyectos"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-accent)]"
+          to="/proyectos"
+          className="group inline-flex items-center gap-2 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-accent)]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
           {t(uiCopy.projectDetail.backToProjects)}
         </Link>
 
         {/* Header */}
-        <header className="mt-8 border-b border-[var(--color-line)] pb-10">
-          <div className="flex flex-wrap items-center gap-3">
+        <motion.header
+          variants={staggerFastContainer}
+          initial="hidden"
+          animate="visible"
+          className="mt-8 border-b border-[var(--color-line)] pb-10"
+        >
+          <motion.div variants={revealSubtle} className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--color-signal-soft)] px-2.5 py-1 font-mono text-[11px] text-[var(--color-signal)]">
               <span className="animate-signal h-1.5 w-1.5 rounded-full bg-[var(--color-signal)]" />
               {t(project.status)}
             </span>
             <span className="text-xs text-[var(--color-ink-muted)]">{t(project.sector)}</span>
-          </div>
+          </motion.div>
 
-          <h1 className="mt-4 font-display text-3xl leading-[1.08] font-bold text-[var(--color-ink)] sm:text-5xl">
+          <motion.h1
+            variants={revealSubtle}
+            className="mt-4 font-display text-3xl leading-[1.08] font-bold text-[var(--color-ink)] sm:text-5xl"
+          >
             {t(project.name)}
-          </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--color-ink-secondary)] sm:text-lg">
+          </motion.h1>
+          <motion.p
+            variants={revealSubtle}
+            className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--color-ink-secondary)] sm:text-lg"
+          >
             {t(project.tagline)}
-          </p>
+          </motion.p>
 
           {/* Tech stack pills right in the header for recruiters/tech leads */}
           <div className="mt-6 flex flex-wrap gap-1.5">
@@ -130,7 +138,7 @@ export function ProjectDetailPage() {
               ))}
             </div>
           )}
-        </header>
+        </motion.header>
 
         {/* Media / Interactive Demo */}
         <section className="mt-10" aria-label={t(uiCopy.projectDetail.mediaGalleryLabel)}>

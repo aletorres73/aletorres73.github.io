@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Check, Copy, Download, Mail, MessageSquare, ExternalLink } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { siteConfig, buildMailtoUrl, buildWhatsAppUrl, publicAsset } from '../data/siteConfig'
 import { uiCopy } from '../data/uiCopy'
+import { EASE_PRECISION, revealItem, staggerContainer } from '../lib/motion'
 import { GitHubIcon, LinkedInIcon } from './SocialIcons'
 
 export function ContactSection() {
@@ -71,14 +73,19 @@ export function ContactSection() {
   return (
     <section
       id="contacto"
-      className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-ground)] py-20 sm:py-28"
+      className="bg-[var(--color-ground)] py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 gap-12 lg:grid-cols-12"
+        >
+          <motion.div variants={revealItem} className="lg:col-span-5">
+            <h1 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
               {t(uiCopy.contactSection.title)}
-            </h2>
+            </h1>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-ink-secondary)]">
               {t(uiCopy.contactSection.subtitle)}
             </p>
@@ -122,14 +129,33 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-sm border border-[var(--color-line-strong)] bg-[var(--color-surface-raised)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-sm border border-[var(--color-line-strong)] bg-[var(--color-surface-raised)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] active:scale-[0.97]"
                 >
-                  {copied ? (
-                    <Check className="h-3.5 w-3.5 text-[var(--color-signal)]" />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5" />
-                  )}
-                  {copied ? t(uiCopy.contactSection.copied) : t(uiCopy.contactSection.copyEmail)}
+                  <AnimatePresence mode="wait" initial={false}>
+                    {copied ? (
+                      <motion.span
+                        key="copied"
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        animate={{ opacity: 1, scale: 1, transition: { duration: 0.16, ease: EASE_PRECISION } }}
+                        exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.1 } }}
+                        className="inline-flex items-center gap-1 text-[var(--color-signal)]"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        {t(uiCopy.contactSection.copied)}
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="copy"
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        animate={{ opacity: 1, scale: 1, transition: { duration: 0.16, ease: EASE_PRECISION } }}
+                        exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.1 } }}
+                        className="inline-flex items-center gap-1"
+                      >
+                        <Copy className="h-3.5 w-3.5" />
+                        {t(uiCopy.contactSection.copyEmail)}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </button>
               </div>
 
@@ -198,9 +224,9 @@ export function ContactSection() {
                 </a>
               )}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-7">
+          <motion.div variants={revealItem} className="lg:col-span-7">
             <form
               onSubmit={handleFormspreeSubmit}
               className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 sm:p-8"
@@ -311,8 +337,8 @@ export function ContactSection() {
                 </p>
               )}
             </form>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   )

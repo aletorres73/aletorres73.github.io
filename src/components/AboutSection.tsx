@@ -1,7 +1,9 @@
+import { motion } from 'motion/react'
 import { Download, GraduationCap, Terminal, Wrench } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { siteConfig, publicAsset } from '../data/siteConfig'
 import { experienceTimeline, stackCategories, uiCopy } from '../data/uiCopy'
+import { revealItem, staggerContainer, staggerFastContainer } from '../lib/motion'
 import { GitHubIcon, LinkedInIcon } from './SocialIcons'
 
 export function AboutSection() {
@@ -10,13 +12,18 @@ export function AboutSection() {
   return (
     <section
       id="sobre-mi"
-      className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-surface-subtle)] py-20 sm:py-28"
+      className="bg-[var(--color-surface-subtle)] py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Story + Trajectory split */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14"
+        >
           {/* Left: Story, personality traits & CV/Social CTAs */}
-          <div className="lg:col-span-5">
+          <motion.div variants={revealItem} className="lg:col-span-5">
             <div className="flex items-center gap-4 sm:gap-5">
               <img
                 src={publicAsset(siteConfig.brand.profilePhoto)}
@@ -27,9 +34,9 @@ export function AboutSection() {
                 className="h-20 w-20 shrink-0 rounded-full border border-[var(--color-line-strong)] object-cover object-top shadow-sm sm:h-24 sm:w-24"
               />
               <div>
-                <h2 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
+                <h1 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
                   {t(uiCopy.aboutSection.title)}
-                </h2>
+                </h1>
                 <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)] sm:text-sm">
                   {siteConfig.brand.name} · {t(siteConfig.brand.location)}
                 </p>
@@ -103,15 +110,20 @@ export function AboutSection() {
                 {siteConfig.contact.githubHandle}
               </a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Structured Engineering & Career Timeline */}
-          <div className="lg:col-span-7">
-            <h3 className="font-display text-xl font-semibold text-[var(--color-ink)] sm:text-2xl">
+          <motion.div variants={revealItem} className="lg:col-span-7">
+            <h2 className="font-display text-xl font-semibold text-[var(--color-ink)] sm:text-2xl">
               {t(uiCopy.aboutSection.timelineTitle)}
-            </h3>
+            </h2>
 
-            <ol className="mt-6 space-y-4">
+            <motion.ol
+              variants={staggerFastContainer}
+              initial="hidden"
+              animate="visible"
+              className="mt-6 space-y-4"
+            >
               {experienceTimeline.map((item, idx) => {
                 const Icon =
                   item.type === 'software'
@@ -127,8 +139,9 @@ export function AboutSection() {
                       : 'bg-[var(--color-surface-raised)] text-[var(--color-ink-secondary)] border-[var(--color-line-strong)]'
 
                 return (
-                  <li
+                  <motion.li
                     key={idx}
+                    variants={revealItem}
                     className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-5 transition-colors hover:border-[var(--color-line-strong)]"
                   >
                     <div className="flex items-start gap-3.5">
@@ -168,19 +181,25 @@ export function AboutSection() {
                         )}
                       </div>
                     </div>
-                  </li>
+                  </motion.li>
                 )
               })}
-            </ol>
-          </div>
-        </div>
+            </motion.ol>
+          </motion.div>
+        </motion.div>
 
         {/* Full-width Scannable Technical Stack Matrix */}
-        <div className="mt-14 border-t border-[var(--color-line)] pt-12">
+        <motion.div
+          variants={staggerFastContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-14 border-t border-[var(--color-line)] pt-12"
+        >
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <h3 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+            <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
               {t(uiCopy.aboutSection.stackTitle)}
-            </h3>
+            </h2>
             <p className="text-xs text-[var(--color-ink-secondary)] sm:text-sm">
               <span className="font-medium text-[var(--color-ink)]">
                 {t(uiCopy.aboutSection.languagesLabel)}:
@@ -191,13 +210,14 @@ export function AboutSection() {
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {stackCategories.map((category) => (
-              <div
+              <motion.div
                 key={category.label.en}
-                className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-5"
+                variants={revealItem}
+                className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-5 transition-colors hover:border-[var(--color-line-strong)]"
               >
-                <h4 className="font-display text-sm font-semibold text-[var(--color-accent)]">
+                <h3 className="font-display text-sm font-semibold text-[var(--color-accent)]">
                   {t(category.label)}
-                </h4>
+                </h3>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {category.items.map((tech) => (
                     <span
@@ -208,10 +228,10 @@ export function AboutSection() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

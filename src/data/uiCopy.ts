@@ -156,11 +156,15 @@ export const stackCategories: StackCategory[] = [
 
 export const uiCopy = {
   nav: {
+    home: { es: 'Inicio', en: 'Home' },
     about: { es: 'Sobre mí', en: 'About' },
     projects: { es: 'Proyectos', en: 'Projects' },
     services: { es: 'Servicios', en: 'Services' },
     contact: { es: 'Contacto', en: 'Contact' },
     whatsappCta: { es: 'WhatsApp', en: 'WhatsApp' },
+    prevView: { es: 'Anterior', en: 'Previous' },
+    nextView: { es: 'Siguiente', en: 'Next' },
+    viewNavigation: { es: 'Navegación entre vistas', en: 'View navigation' },
   },
   hero: {
     headline: {

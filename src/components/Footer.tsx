@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Download } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { siteConfig, publicAsset } from '../data/siteConfig'
@@ -8,20 +9,39 @@ export function Footer() {
   const { lang, setLang, t } = useLanguage()
   const year = new Date().getFullYear()
 
+  const footerRoutes = [
+    { to: '/', label: t(uiCopy.nav.home) },
+    { to: '/sobre-mi', label: t(uiCopy.nav.about) },
+    { to: '/proyectos', label: t(uiCopy.nav.projects) },
+    { to: '/servicios', label: t(uiCopy.nav.services) },
+    { to: '/contacto', label: t(uiCopy.nav.contact) },
+  ]
+
   return (
     <footer className="border-t border-[var(--color-line)] bg-[var(--color-surface-subtle)]">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="flex flex-col justify-between gap-8 border-b border-[var(--color-line)] pb-10 sm:flex-row sm:items-end">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+        <div className="flex flex-col justify-between gap-8 border-b border-[var(--color-line)] pb-8 sm:flex-row sm:items-end">
           <div>
-            <p className="font-display text-3xl font-bold tracking-tight text-[var(--color-ink)] sm:text-4xl">
+            <p className="font-display text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-3xl">
               {siteConfig.brand.name}
             </p>
             <p className="mt-1.5 text-sm text-[var(--color-ink-secondary)]">
               {t(siteConfig.brand.role)} · {t(siteConfig.brand.location)}
             </p>
+            <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--color-ink-muted)]" aria-label="Footer">
+              {footerRoutes.map((route) => (
+                <Link
+                  key={route.to}
+                  to={route.to}
+                  className="transition-colors hover:text-[var(--color-accent)]"
+                >
+                  {route.label}
+                </Link>
+              ))}
+            </nav>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <a
               href={siteConfig.contact.linkedinUrl}
               target="_blank"
