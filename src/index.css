@@ -1,36 +1,113 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-paper: #f8f7f4;
-  --color-surface: #ffffff;
-  --color-subtle: #f1efe9;
-  --color-line: #e4e1d8;
-  --color-ink: #141413;
-  --color-ink-secondary: #52504a;
-  --color-ink-muted: #848078;
-  --color-accent: #1e4d40;
-  --color-accent-hover: #15392f;
-  --color-accent-soft: #eaf2ef;
+  /* Precision Engineering Dark Palette (Anodized Graphite + Copper Signal Amber + Oscilloscope Emerald) */
+  --color-ground: #0e1113;
+  --color-surface: #151a1e;
+  --color-surface-raised: #1c2329;
+  --color-surface-subtle: #111619;
+  --color-line: #263038;
+  --color-line-strong: #384652;
+
+  --color-ink: #f2f4f3;
+  --color-ink-secondary: #a6b1b8;
+  --color-ink-muted: #707d87;
+
+  --color-accent: #f2a024;
+  --color-accent-hover: #ffb642;
+  --color-accent-ink: #0e1113;
+  --color-accent-soft: #261e12;
+
+  --color-signal: #2dd4a3;
+  --color-signal-soft: #102620;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-paper);
+    background-color: var(--color-ground);
     color: var(--color-ink);
+    color-scheme: dark;
   }
 
   h1,
-  h2 {
-    letter-spacing: -0.02em;
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
 .font-display {
-  font-family: var(--font-serif);
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Subtle calibrated lab-bench dot matrix for hero canvas */
+.bg-lab-grid {
+  background-image: radial-gradient(rgba(166, 177, 184, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Entrance animations with reduced-motion respect */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes signalPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-enter-delay-1 {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.animate-enter-delay-2 {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-signal {
+  animation: signalPulse 2.4s ease-in-out infinite;
+}
+
+/* Tabular figures for aligned metrics & channels */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-delay-1,
+  .animate-enter-delay-2,
+  .animate-signal {
+    animation: none !important;
+  }
 }

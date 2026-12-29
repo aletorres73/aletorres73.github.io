@@ -1,77 +1,319 @@
-import type { LocalizedText } from '../types/portfolio'
+import type { ExperienceItem, LocalizedText, StackCategory } from '../types/portfolio'
+
+export const experienceTimeline: ExperienceItem[] = [
+  {
+    period: { es: 'Jun 2023 – Actualidad', en: 'Jun 2023 – Present' },
+    role: {
+      es: 'Desarrollador de Software Independiente',
+      en: 'Independent Software Developer',
+    },
+    company: 'Remoto · Proyectos a medida y productos SaaS',
+    type: 'software',
+    summary: {
+      es: 'Diseño, desarrollo end-to-end y mantenimiento de 5 sistemas activos en producción (MDC, FeliApp POS, DocuMed, Wholesale Stock & Order Suite y NanApp).',
+      en: 'End-to-end design, development, and maintenance of 5 live production systems (MDC, FeliApp POS, DocuMed, Wholesale Stock & Order Suite, and NanApp).',
+    },
+    highlights: [
+      {
+        es: 'Android (Kotlin, Compose, KMP), web offline-first (React/TypeScript) y escritorio (Tauri / Compose Multiplatform)',
+        en: 'Android (Kotlin, Compose, KMP), offline-first web (React/TypeScript), and desktop (Tauri / Compose Multiplatform)',
+      },
+      {
+        es: 'Backend serverless con Firebase Cloud Functions (Node.js/TypeScript), MercadoPago SDK y Google Gemini AI',
+        en: 'Serverless Firebase Cloud Functions (Node.js/TypeScript), MercadoPago SDK, and Google Gemini AI',
+      },
+    ],
+  },
+  {
+    period: { es: 'Jul 2023 – Ene 2024', en: 'Jul 2023 – Jan 2024' },
+    role: {
+      es: 'Técnico de Servicio Especializado',
+      en: 'Specialized Technical Service Engineer',
+    },
+    company: 'Med SRL',
+    type: 'engineering',
+    summary: {
+      es: 'Verificación, diagnóstico, calibración y reparación de equipamiento médico oftalmológico de alta complejidad.',
+      en: 'Verification, diagnostics, calibration, and repair of high-complexity ophthalmic medical equipment.',
+    },
+    highlights: [
+      {
+        es: 'Soporte remoto sobre equipos y PCs (TeamViewer), documentación técnica y manuales de usuario',
+        en: 'Remote device and workstation troubleshooting (TeamViewer), technical documentation, and user manuals',
+      },
+      {
+        es: 'Comunicación técnica escrita en inglés con soporte en EE. UU.',
+        en: 'Written technical communication in English with US-based manufacturer support',
+      },
+    ],
+  },
+  {
+    period: { es: 'Nov 2017 – Jul 2023', en: 'Nov 2017 – Jul 2023' },
+    role: {
+      es: 'Coordinador Técnico de Laboratorio',
+      en: 'Laboratory Technical Coordinator',
+    },
+    company: 'Alcatel-Lucent Enterprise',
+    type: 'engineering',
+    summary: {
+      es: 'Diagnóstico de fallas, reparación y prueba de switches de red, telefonía IP/digital/analógica, rectificadores de corriente y bancos de baterías/UPS.',
+      en: 'Fault diagnostics, repair, and testing of network switches, IP/digital/analog telephony equipment, power rectifiers, and UPS battery banks.',
+    },
+    highlights: [
+      {
+        es: 'Verificación de configuración de switches vía consola SSH',
+        en: 'Switch configuration verification via SSH console',
+      },
+      {
+        es: 'Gestión integral de inventario y abastecimiento técnico del laboratorio',
+        en: 'End-to-end management of laboratory inventory and technical stock',
+      },
+    ],
+  },
+  {
+    period: { es: 'Ago 2014 – Abr 2015', en: 'Aug 2014 – Apr 2015' },
+    role: {
+      es: 'Soporte Técnico de Campo (Runner)',
+      en: 'Field Support Technician (Runner)',
+    },
+    company: 'Lexmark (Cliente: Cencosud)',
+    type: 'engineering',
+    summary: {
+      es: 'Resolución de incidentes a nivel nacional mediante sistema de tickets, administración de impresoras en red por IP y coordinación logística.',
+      en: 'Nationwide incident resolution via enterprise ticketing system, IP-based network printer administration, and logistics coordination.',
+    },
+    highlights: [],
+  },
+  {
+    period: { es: 'En curso · ~60% (25 materias)', en: 'In progress · ~60% (25 courses)' },
+    role: {
+      es: 'Ingeniería Electrónica',
+      en: 'B.S. in Electronic Engineering',
+    },
+    company: 'Universidad Tecnológica Nacional (UTN – FRBA)',
+    type: 'education',
+    summary: {
+      es: 'Formación sólida en programación (C, C++), arquitectura de sistemas, redes y electrónica digital y analógica.',
+      en: 'Strong academic foundation in programming (C, C++), computer architecture, networking, and digital/analog electronics.',
+    },
+    highlights: [],
+  },
+]
+
+export const stackCategories: StackCategory[] = [
+  {
+    label: { es: 'Mobile y Multiplataforma', en: 'Mobile & Cross-Platform' },
+    items: [
+      'Kotlin',
+      'Jetpack Compose',
+      'Kotlin Multiplatform (KMP)',
+      'Compose Multiplatform',
+      'Android SDK',
+      'Coroutines',
+      'Koin',
+      'Hilt',
+      'Ktor',
+      'WorkManager',
+    ],
+  },
+  {
+    label: { es: 'Web y Escritorio', en: 'Web & Desktop' },
+    items: [
+      'TypeScript',
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'TanStack Query',
+      'Tauri (Desktop)',
+      'Offline-First Web Apps',
+    ],
+  },
+  {
+    label: { es: 'Backend, Cloud y APIs', en: 'Backend, Cloud & APIs' },
+    items: [
+      'Firebase Firestore',
+      'Cloud Functions (Node.js / TS)',
+      'Firebase Auth & Storage',
+      'Crashlytics & App Check',
+      'REST APIs',
+      'MercadoPago SDK',
+      'Google Gemini AI SDK',
+    ],
+  },
+  {
+    label: { es: 'Testing, Herramientas y Otros', en: 'Testing, Tools & Other' },
+    items: [
+      'Git & GitHub Actions',
+      'JUnit',
+      'MockK',
+      'Vitest',
+      'Linux & SSH',
+      'Python (scripting)',
+      'C / C++',
+    ],
+  },
+]
 
 export const uiCopy = {
   nav: {
+    about: { es: 'Sobre mí', en: 'About' },
     projects: { es: 'Proyectos', en: 'Projects' },
     services: { es: 'Servicios', en: 'Services' },
-    about: { es: 'Sobre mí', en: 'About' },
     contact: { es: 'Contacto', en: 'Contact' },
     whatsappCta: { es: 'WhatsApp', en: 'WhatsApp' },
   },
   hero: {
     headline: {
-      es: 'Procesos complejos en herramientas simples.',
-      en: 'Turning complex workflows into simple daily tools.',
+      es: 'Aplicaciones pensadas para vos y tu trabajo.',
+      en: 'Applications built for you and your work.',
     },
     subheadline: {
-      es: 'Aplicaciones a medida y productos propios que resuelven la operación diaria de comercios, fábricas y profesionales.',
-      en: 'Custom applications and proprietary products powering the daily operations of retail stores, factories, and independent professionals.',
+      es: 'Soy Alejandro Torres, desarrollador de software (Kotlin, React/TypeScript y Firebase). Hoy mantengo 5 sistemas propios y a medida funcionando todos los días en comercios, fábricas y consultorios.',
+      en: 'I am Alejandro Torres, a software developer (Kotlin, React/TypeScript, Firebase). I currently maintain 5 custom and proprietary systems running daily across retail stores, factories, and independent practices.',
     },
-    primaryCta: { es: 'Ver casos reales', en: 'See real cases' },
-    secondaryCta: { es: 'Contactar por WhatsApp', en: 'Contact on WhatsApp' },
+    primaryCta: { es: 'Ver proyectos', en: 'View projects' },
+    secondaryCta: { es: 'Contactar', en: 'Contact' },
+    cvCta: { es: 'Descargar CV', en: 'Download CV' },
     whatsappGreeting: {
-      es: 'Hola Alejandro, vi tu portfolio y me gustaría conversar sobre un proyecto.',
-      en: 'Hi Alejandro, I saw your portfolio and would like to talk about a project.',
+      es: 'Hola Alejandro, vi tu portfolio y me gustaría hacer una consulta.',
+      en: 'Hi Alejandro, I saw your portfolio and would like to get in touch.',
     },
-    quickIndexLabel: {
-      es: 'Proyectos en uso real',
-      en: 'Live projects',
+    benchHeader: {
+      es: 'Proyectos en producción',
+      en: 'Production projects',
     },
+    benchBadge: {
+      es: '5 en operación',
+      en: '5 active',
+    },
+    benchOpenCase: {
+      es: 'Ver detalle',
+      en: 'View details',
+    },
+    audienceCards: {
+      teams: {
+        badge: { es: 'Equipos de ingeniería', en: 'Engineering teams' },
+        title: {
+          es: 'Perfil Mobile y Full-Stack listo para sumar',
+          en: 'Mobile & Full-Stack engineer ready to contribute',
+        },
+        description: {
+          es: 'Experiencia comprobada en Kotlin/KMP, React/TypeScript y Firebase, respaldada por Ingeniería Electrónica (UTN) y +7 años en redes y laboratorio.',
+          en: 'Hands-on experience in Kotlin/KMP, React/TypeScript, and Firebase, backed by Electronic Engineering (UTN) and 7+ years in networks and hardware labs.',
+        },
+      },
+      clients: {
+        badge: { es: 'Empresas y proyectos a medida', en: 'Businesses & custom builds' },
+        title: {
+          es: 'Sistemas diseñados alrededor de la operación diaria',
+          en: 'Software built around daily business workflows',
+        },
+        description: {
+          es: 'Apps móviles, web y de escritorio para ordenar ventas, stock, turnos, comisiones y cobros sin depender de planillas manuales.',
+          en: 'Mobile, web, and desktop apps to streamline sales, inventory, scheduling, commissions, and billing without manual spreadsheets.',
+        },
+        casesCta: { es: 'Ver los 5 sistemas', en: 'Explore 5 systems' },
+        demoCta: { es: 'Coordinar demo', en: 'Book walkthrough' },
+      },
+    },
+  },
+  aboutSection: {
+    title: { es: 'Sobre mí', en: 'About' },
+    lead: {
+      es: 'Soy Alejandro Torres. Estudio Ingeniería Electrónica en la UTN y me dedico al desarrollo de software en producción para mobile, web y escritorio.',
+      en: 'I am Alejandro Torres. I study Electronic Engineering at UTN and build production software for mobile, web, and desktop.',
+    },
+    paragraphs: [
+      {
+        es: 'Comencé especializándome en aplicaciones Android con Kotlin y fui ampliando el trabajo hacia sistemas completos que integran mobile, web offline-first, escritorio y servicios en la nube con Firebase, sumando integraciones de pago e inteligencia artificial cuando resuelven una necesidad concreta.',
+        en: 'I started specializing in Android applications with Kotlin and expanded into complete systems spanning mobile, offline-first web, desktop, and Firebase cloud backends—integrating payments and AI wherever they solve a concrete need.',
+      },
+      {
+        es: 'Mi perfil técnico se apoya en más de 7 años de experiencia previa en diagnóstico de sistemas complejos, redes, coordinación de laboratorio en Alcatel-Lucent Enterprise y servicio técnico de equipamiento médico en Med SRL. Esa base aporta método, orden y autonomía para llevar cada sistema desde el diseño hasta la operación diaria.',
+        en: 'My technical profile is backed by over 7 years of prior experience in complex systems diagnostics, networking, laboratory coordination at Alcatel-Lucent Enterprise, and medical equipment service at Med SRL. That background provides structure, method, and ownership from design through daily operation.',
+      },
+    ],
+    traits: [
+      {
+        title: { es: 'Desarrollo de punta a punta', en: 'End-to-end delivery' },
+        text: {
+          es: 'Diseño, desarrollo, publicación y mantenimiento continuo en producción.',
+          en: 'Design, development, deployment, and ongoing maintenance in production.',
+        },
+      },
+      {
+        title: { es: 'Enfoque práctico', en: 'Practical focus' },
+        text: {
+          es: 'Soluciones adaptadas a la rutina diaria de cada operación, priorizando claridad y estabilidad.',
+          en: 'Solutions adapted to daily operational routines, prioritizing clarity and stability.',
+        },
+      },
+      {
+        title: { es: 'Stack multiplataforma', en: 'Cross-platform stack' },
+        text: {
+          es: 'Trabajo integrado entre Android (Kotlin/KMP), Web y Escritorio (React/TypeScript, Tauri) y backend en Firebase.',
+          en: 'Integrated work across Android (Kotlin/KMP), Web & Desktop (React/TypeScript, Tauri), and Firebase backends.',
+        },
+      },
+    ],
+    timelineTitle: { es: 'Experiencia y formación', en: 'Experience & education' },
+    stackTitle: { es: 'Stack técnico', en: 'Technical stack' },
+    languagesLabel: { es: 'Idiomas', en: 'Languages' },
+    languagesValue: {
+      es: 'Español (Nativo) · Inglés: Intermedio (B1+) — Lectura técnica y comunicación escrita fluida; conversación intermedia',
+      en: 'Spanish (Native) · English: Intermediate (B1+) — Strong technical reading & written communication; conversational',
+    },
+    cvDownloadEs: { es: 'Descargar CV (ES)', en: 'Download CV (ES)' },
+    cvDownloadEn: { es: 'Descargar CV (EN)', en: 'Download CV (EN)' },
   },
   projectsSection: {
     title: { es: 'Proyectos', en: 'Projects' },
+    subtitle: {
+      es: 'Cinco sistemas funcionando todos los días en comercios, fábricas, vendedores y profesionales independientes.',
+      en: 'Five systems running every day across retail stores, factories, sales reps, and independent professionals.',
+    },
     filters: {
       all: { es: 'Todos', en: 'All' },
-      saas: { es: 'Productos por suscripción', en: 'Subscription products' },
-      multiplatform: { es: 'Móvil + Escritorio / Web', en: 'Mobile + Desktop / Web' },
-      android: { es: 'Móvil', en: 'Mobile' },
+      multiplatform: { es: 'Móvil + Web / Escritorio', en: 'Mobile + Web / Desktop' },
+      saas: { es: 'Suscripción / SaaS', en: 'Subscription / SaaS' },
+      android: { es: 'Android / Kotlin', en: 'Android / Kotlin' },
     },
-    viewDetail: { es: 'Ver cómo funciona', en: 'See how it works' },
+    viewDetail: { es: 'Ver detalle', en: 'View details' },
   },
   projectDetail: {
     backToProjects: { es: 'Volver a proyectos', en: 'Back to projects' },
     sector: { es: 'Rubro', en: 'Industry' },
     model: { es: 'Modalidad', en: 'Model' },
     status: { es: 'Estado', en: 'Status' },
-    platforms: { es: 'Dónde se usa', en: 'Used on' },
+    platforms: { es: 'Plataformas', en: 'Platforms' },
     problemTitle: { es: 'El problema', en: 'The problem' },
     solutionTitle: { es: 'La solución', en: 'The solution' },
-    featuresTitle: { es: 'Qué permite hacer en el día a día', en: 'What it enables day to day' },
-    architectureTitle: { es: 'Ver ficha técnica general', en: 'View technical overview' },
+    featuresTitle: { es: 'Funcionalidades principales', en: 'Key features' },
+    architectureTitle: { es: 'Arquitectura y tecnologías', en: 'Architecture & technologies' },
     architectureHint: {
-      es: 'Resumen de plataformas y herramientas utilizadas (para equipos técnicos)',
-      en: 'High-level overview of platforms and tools used (for technical teams)',
+      es: 'Desglose técnico por capas: aplicaciones, nube e integraciones.',
+      en: 'Technical breakdown by layer: applications, cloud, and integrations.',
     },
     ctaTitle: {
-      es: '¿Querés ver una demo o necesitás algo parecido para tu negocio?',
-      en: 'Want a live walkthrough or need something similar for your business?',
+      es: 'Consultas y demostraciones',
+      en: 'Inquiries & walkthroughs',
     },
     ctaText: {
-      es: 'Se puede coordinar una demostración con datos de prueba o evaluar cómo adaptar el sistema a tu forma de trabajar.',
-      en: 'Schedule a live walkthrough with sample data or explore how to adapt the system to your workflow.',
+      es: 'Se puede coordinar una demostración con datos de prueba o evaluar la adaptación del sistema a otra operación.',
+      en: 'A live walkthrough with sample data or adapting the system to another workflow can be scheduled directly.',
     },
-    ctaWhatsApp: { es: 'Consultar por WhatsApp', en: 'Ask on WhatsApp' },
-    ctaEmail: { es: 'Escribir por correo', en: 'Send an email' },
+    ctaWhatsApp: { es: 'Consultar por WhatsApp', en: 'Contact on WhatsApp' },
+    ctaEmail: { es: 'Enviar correo', en: 'Send email' },
     prevProject: { es: 'Anterior', en: 'Previous' },
     nextProject: { es: 'Siguiente', en: 'Next' },
     notFoundTitle: { es: 'Proyecto no encontrado', en: 'Project not found' },
-    notFoundCta: { es: 'Ir al inicio', en: 'Go home' },
+    notFoundCta: { es: 'Volver al inicio', en: 'Back home' },
     previewNote: {
-      es: 'Vista ilustrativa con datos ficticios · Capturas y video en preparación',
-      en: 'Illustrative preview with sample data · Captures & video coming soon',
+      es: 'Vista ilustrativa con datos de muestra · Capturas en preparación',
+      en: 'Illustrative preview with sample data · Screenshots in progress',
     },
-    mediaGalleryLabel: { es: 'Capturas y demostración', en: 'Captures & walkthrough' },
-    openFullscreen: { es: 'Ver imagen completa', en: 'View full image' },
+    mediaGalleryLabel: { es: 'Capturas y vista interactiva', en: 'Captures & interactive preview' },
+    openFullscreen: { es: 'Pantalla completa', en: 'Fullscreen' },
     closeFullscreen: { es: 'Cerrar', en: 'Close' },
     zoomIn: { es: 'Acercar', en: 'Zoom in' },
     zoomOut: { es: 'Alejar', en: 'Zoom out' },
@@ -79,113 +321,41 @@ export const uiCopy = {
   },
   servicesSection: {
     title: { es: 'Servicios', en: 'Services' },
-    teamNote: {
-      es: 'También disponible para colaboraciones o incorporaciones en equipos de desarrollo.',
-      en: 'Also available for collaborations or joining development teams.',
+    subtitle: {
+      es: 'Desarrollo a medida, arquitectura multiplataforma y disponibilidad para integrarse a equipos de ingeniería.',
+      en: 'Custom software development, cross-platform architecture, and availability to join engineering teams.',
     },
   },
   testimonialsSection: {
-    eyebrow: { es: 'REFERENCIAS', en: 'TESTIMONIALS' },
-    title: { es: 'Lo que dicen quienes lo usan', en: 'What users say' },
-  },
-  aboutSection: {
-    title: { es: 'Sobre mí', en: 'About me' },
-    paragraphs: [
-      {
-        es: 'Soy Alejandro Torres. Estudié Ingeniería Electrónica y hace más de tres años me dedico al desarrollo de software.',
-        en: 'I am Alejandro Torres. I studied Electronic Engineering and have been developing software for over three years.',
-      },
-      {
-        es: 'Arranqué especializándome en aplicaciones móviles y fui creciendo de forma autodidacta hacia soluciones completas en móvil, web y escritorio, sumando nuevas tecnologías e inteligencia artificial donde realmente aportan valor.',
-        en: 'I started out specializing in mobile applications and expanded self-taught into complete mobile, web, and desktop solutions, integrating modern tools and AI where they add real value.',
-      },
-      {
-        es: 'En cada entrega busco lo mismo: quitar la fricción de la rutina diaria y que veas en concreto el valor y el potencial de la herramienta que construimos.',
-        en: 'With every delivery I aim for the same thing: remove friction from daily routines and make sure you clearly see the value and potential of what we build.',
-      },
-    ],
-    factsTitle: { es: 'Resumen', en: 'Overview' },
-    facts: [
-      {
-        label: { es: 'Base', en: 'Background' },
-        value: { es: 'Ingeniería Electrónica · Aprendizaje continuo', en: 'Electronic Engineering · Continuous learning' },
-      },
-      {
-        label: { es: 'Experiencia', en: 'Experience' },
-        value: {
-          es: '3+ años desarrollando sistemas en producción (móvil, web y escritorio)',
-          en: '3+ years building production systems (mobile, web & desktop)',
-        },
-      },
-      {
-        label: { es: 'Disponibilidad', en: 'Focus' },
-        value: {
-          es: 'Proyectos a medida, suscripciones y evaluación de propuestas para equipos',
-          en: 'Custom client work, subscriptions & open to team opportunities',
-        },
-      },
-    ],
-    skillsTitle: { es: 'Enfoque y habilidades', en: 'Approach & strengths' },
-    skills: [
-      {
-        title: { es: 'Relevamiento y trato directo', en: 'Discovery & direct communication' },
-        text: {
-          es: 'Escuchar cada cliente y traducirlo a una solución concreta.',
-          en: 'Understanding each client and turning it into a concrete solution.',
-        },
-      },
-      {
-        title: { es: 'Autonomía completa', en: 'End-to-end ownership' },
-        text: {
-          es: 'Capacidad de llevar un proyecto desde el diseño hasta la publicación y mantenimiento.',
-          en: 'Taking a project from initial design to release and maintenance.',
-        },
-      },
-      {
-        title: { es: 'Aprendizaje continuo', en: 'Continuous learning' },
-        text: {
-          es: 'Criterio técnico para sumar herramientas que aporten valor.',
-          en: 'Technical judgment to adopt new tools whenever they genuinely add value.',
-        },
-      },
-    ],
-    stackTitle: { es: 'Ver stack técnico y herramientas', en: 'View technical stack & tools' },
-    cvDownloadEs: { es: 'Descargar CV (ES)', en: 'Download CV (ES)' },
-    cvDownloadEn: { es: 'Descargar CV (EN)', en: 'Download CV (EN)' },
-    cvOnRequest: { es: 'Solicitar CV actualizado', en: 'Request updated CV' },
-    cvRequestSubject: {
-      es: 'Solicitud de CV — Alejandro Torres',
-      en: 'CV Request — Alejandro Torres',
-    },
+    title: { es: 'Referencias', en: 'Testimonials' },
   },
   contactSection: {
-    eyebrow: { es: 'CONTACTO', en: 'CONTACT' },
-    title: { es: 'Consultas y demostraciones', en: 'Inquiries & walkthroughs' },
+    title: { es: 'Contacto', en: 'Contact' },
     subtitle: {
-      es: 'Para coordinar una demo, consultar por un desarrollo para tu negocio o enviar una propuesta, el contacto es directo por WhatsApp, correo o mediante el formulario.',
-      en: 'To schedule a walkthrough, discuss a custom build for your business, or send a proposal, reach out directly via WhatsApp, email, or the form below.',
+      es: 'Para consultas por desarrollo a medida, demostraciones de sistemas o propuestas laborales, el contacto es directo por WhatsApp, correo electrónico o mediante el formulario.',
+      en: 'For custom development inquiries, system walkthroughs, or engineering role proposals, contact is available directly via WhatsApp, email, or the form below.',
     },
-    whatsappLabel: { es: 'WhatsApp directo', en: 'Direct WhatsApp' },
+    whatsappLabel: { es: 'WhatsApp', en: 'WhatsApp' },
     emailLabel: { es: 'Correo electrónico', en: 'Email' },
     copyEmail: { es: 'Copiar', en: 'Copy' },
     copied: { es: 'Copiado', en: 'Copied' },
-    googleFormCta: { es: 'Completar formulario de consulta', en: 'Open inquiry form' },
+    cvBlockTitle: { es: 'Currículum en PDF', en: 'PDF Resume' },
     form: {
-      name: { es: 'Tu nombre', en: 'Your name' },
+      name: { es: 'Nombre', en: 'Name' },
       namePlaceholder: { es: 'Ej. Martín Gómez', en: 'e.g. Martin Gomez' },
-      email: { es: 'Tu correo', en: 'Your email' },
+      email: { es: 'Correo electrónico', en: 'Email' },
       emailPlaceholder: { es: 'nombre@empresa.com', en: 'name@company.com' },
-      topic: { es: 'Motivo de la consulta', en: 'Inquiry topic' },
+      topic: { es: 'Motivo', en: 'Topic' },
       topics: [
-        { es: 'Desarrollo a medida para tu negocio', en: 'Custom software for your business' },
-        { es: 'Demostración de alguno de los sistemas', en: 'Walkthrough of an existing system' },
-        { es: 'Propuesta laboral / incorporación a equipo', en: 'Job opportunity / team role' },
+        { es: 'Propuesta laboral / Equipo de desarrollo', en: 'Job opportunity / Engineering team' },
+        { es: 'Desarrollo a medida', en: 'Custom software development' },
+        { es: 'Demostración de un sistema', en: 'System walkthrough' },
         { es: 'Otra consulta', en: 'Other inquiry' },
       ],
-      message: { es: 'Detalle de tu consulta', en: 'Message' },
+      message: { es: 'Mensaje', en: 'Message' },
       messagePlaceholder: {
-        es: 'Rubro, necesidad a resolver o detalles de la propuesta...',
-        en: 'Industry, need to address, or proposal details...',
+        es: 'Detalle de la consulta, propuesta o requerimiento...',
+        en: 'Details of the inquiry, proposal, or requirement...',
       },
       sendWhatsApp: { es: 'Enviar por WhatsApp', en: 'Send via WhatsApp' },
       sendEmail: { es: 'Enviar por correo', en: 'Send via email' },
@@ -196,20 +366,20 @@ export const uiCopy = {
         en: 'Message sent successfully. Expect a reply shortly.',
       },
       sentError: {
-        es: 'No se pudo enviar. Podés usar el contacto directo por WhatsApp o correo.',
-        en: 'Could not send. Feel free to use direct WhatsApp or email.',
+        es: 'No se pudo enviar el mensaje. Se puede utilizar el contacto directo por WhatsApp o correo.',
+        en: 'Could not send the message. Direct WhatsApp or email contact is available.',
       },
     },
   },
   footer: {
     rights: { es: 'Todos los derechos reservados.', en: 'All rights reserved.' },
     note: {
-      es: 'Casos reales anonimizados para proteger datos de clientes.',
-      en: 'Real-world cases anonymized to protect client data.',
+      es: 'Sistemas en producción · Datos sensibles anonimizados.',
+      en: 'Production systems · Sensitive client data anonymized.',
     },
   },
 } satisfies Record<string, unknown>
 
-export type FilterKey = 'all' | 'saas' | 'multiplatform' | 'android'
-export const filterOrder: FilterKey[] = ['all', 'saas', 'multiplatform', 'android']
+export type FilterKey = 'all' | 'multiplatform' | 'saas' | 'android'
+export const filterOrder: FilterKey[] = ['all', 'multiplatform', 'saas', 'android']
 export const getFilterLabel = (key: FilterKey): LocalizedText => uiCopy.projectsSection.filters[key]

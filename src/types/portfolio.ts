@@ -42,14 +42,15 @@ export interface ProjectArchitectureLayer {
 
 export interface Project {
   slug: string
-  index: string
+  channel: string
+  shortName: string
   name: LocalizedText
   tagline: LocalizedText
   sector: LocalizedText
   model: LocalizedText
   status: LocalizedText
   categories: ProjectCategory[]
-  platforms: string[]
+  platforms: LocalizedText[]
   highlightMetrics: {
     label: LocalizedText
     value: LocalizedText
@@ -64,10 +65,24 @@ export interface Project {
 }
 
 export interface ServiceItem {
-  index: string
+  tag: LocalizedText
   title: LocalizedText
   description: LocalizedText
   deliverables: LocalizedText[]
+}
+
+export interface ExperienceItem {
+  period: LocalizedText
+  role: LocalizedText
+  company: string
+  type: 'software' | 'engineering' | 'education'
+  summary: LocalizedText
+  highlights: LocalizedText[]
+}
+
+export interface StackCategory {
+  label: LocalizedText
+  items: string[]
 }
 
 export interface Testimonial {

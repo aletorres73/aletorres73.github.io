@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowUpRight, Check, Copy, Mail, MessageSquare, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Download, Mail, MessageSquare, ExternalLink } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-import { siteConfig, buildMailtoUrl, buildWhatsAppUrl } from '../data/siteConfig'
+import { siteConfig, buildMailtoUrl, buildWhatsAppUrl, publicAsset } from '../data/siteConfig'
 import { uiCopy } from '../data/uiCopy'
+import { GitHubIcon, LinkedInIcon } from './SocialIcons'
 
 export function ContactSection() {
   const { lang, t } = useLanguage()
@@ -70,15 +71,12 @@ export function ContactSection() {
   return (
     <section
       id="contacto"
-      className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-surface)] py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-ground)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--color-accent)]">
-              {t(uiCopy.contactSection.eyebrow)}
-            </p>
-            <h2 className="mt-3 font-display text-4xl leading-tight text-[var(--color-ink)] sm:text-5xl">
+            <h2 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
               {t(uiCopy.contactSection.title)}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-ink-secondary)]">
@@ -90,10 +88,10 @@ export function ContactSection() {
                 href={buildWhatsAppUrl(t(uiCopy.hero.whatsappGreeting))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-md border border-[var(--color-line)] bg-[var(--color-paper)] p-4 transition-colors hover:border-[var(--color-accent)]"
+                className="flex items-center justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-4 transition-colors hover:border-[var(--color-accent)]"
               >
                 <div className="flex items-center gap-3">
-                  <MessageSquare className="h-4 w-4 text-[var(--color-accent)]" />
+                  <MessageSquare className="h-4 w-4 text-[var(--color-signal)]" />
                   <div>
                     <p className="text-xs text-[var(--color-ink-muted)]">
                       {t(uiCopy.contactSection.whatsappLabel)}
@@ -106,7 +104,7 @@ export function ContactSection() {
                 <ArrowUpRight className="h-4 w-4 text-[var(--color-ink-muted)]" />
               </a>
 
-              <div className="flex items-center justify-between gap-2 rounded-md border border-[var(--color-line)] bg-[var(--color-paper)] p-4">
+              <div className="flex items-center justify-between gap-2 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
                   className="flex min-w-0 items-center gap-3"
@@ -124,11 +122,68 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-sm border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink-secondary)] hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-sm border border-[var(--color-line-strong)] bg-[var(--color-surface-raised)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-[var(--color-accent)]" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-[var(--color-signal)]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
                   {copied ? t(uiCopy.contactSection.copied) : t(uiCopy.contactSection.copyEmail)}
                 </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={siteConfig.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <LinkedInIcon className="h-4 w-4 text-[var(--color-accent)]" />
+                    LinkedIn
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[var(--color-ink-muted)]" />
+                </a>
+
+                <a
+                  href={siteConfig.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <GitHubIcon className="h-4 w-4 text-[var(--color-accent)]" />
+                    GitHub
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[var(--color-ink-muted)]" />
+                </a>
+              </div>
+
+              {/* Direct CV PDF download card */}
+              <div className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+                <p className="text-xs font-medium text-[var(--color-ink-muted)]">
+                  {t(uiCopy.contactSection.cvBlockTitle)}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  <a
+                    href={publicAsset(siteConfig.cv.es)}
+                    download
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm bg-[var(--color-surface-raised)] px-3 py-2 text-xs font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    CV Español
+                  </a>
+                  <a
+                    href={publicAsset(siteConfig.cv.en)}
+                    download
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm bg-[var(--color-surface-raised)] px-3 py-2 text-xs font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    CV English
+                  </a>
+                </div>
               </div>
 
               {siteConfig.contact.googleFormUrl && (
@@ -136,36 +191,11 @@ export function ContactSection() {
                   href={siteConfig.contact.googleFormUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-md border border-[var(--color-line)] bg-[var(--color-paper)] p-4 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
+                  className="flex items-center justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-4 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
                 >
-                  <span>{t(uiCopy.contactSection.googleFormCta)}</span>
+                  <span>Form</span>
                   <ExternalLink className="h-4 w-4 text-[var(--color-ink-muted)]" />
                 </a>
-              )}
-
-              {(siteConfig.contact.linkedinUrl || siteConfig.contact.githubUrl) && (
-                <div className="flex flex-wrap gap-3 pt-2 font-mono text-xs">
-                  {siteConfig.contact.linkedinUrl && (
-                    <a
-                      href={siteConfig.contact.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[var(--color-ink-secondary)] underline-offset-4 hover:text-[var(--color-ink)] hover:underline"
-                    >
-                      LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                  {siteConfig.contact.githubUrl && (
-                    <a
-                      href={siteConfig.contact.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[var(--color-ink-secondary)] underline-offset-4 hover:text-[var(--color-ink)] hover:underline"
-                    >
-                      GitHub <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                </div>
               )}
             </div>
           </div>
@@ -173,7 +203,7 @@ export function ContactSection() {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleFormspreeSubmit}
-              className="rounded-md border border-[var(--color-line)] bg-[var(--color-paper)] p-6 sm:p-8"
+              className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 sm:p-8"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
@@ -187,7 +217,7 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t(uiCopy.contactSection.form.namePlaceholder)}
-                    className="mt-1.5 w-full rounded-sm border border-[var(--color-line)] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] outline-none transition-colors focus:border-[var(--color-accent)]"
+                    className="mt-1.5 w-full rounded-sm border border-[var(--color-line)] bg-[var(--color-ground)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] outline-none transition-colors focus:border-[var(--color-accent)]"
                   />
                 </div>
                 <div>
@@ -200,7 +230,7 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t(uiCopy.contactSection.form.emailPlaceholder)}
-                    className="mt-1.5 w-full rounded-sm border border-[var(--color-line)] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] outline-none transition-colors focus:border-[var(--color-accent)]"
+                    className="mt-1.5 w-full rounded-sm border border-[var(--color-line)] bg-[var(--color-ground)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] outline-none transition-colors focus:border-[var(--color-accent)]"
                   />
                 </div>
               </div>
@@ -213,7 +243,7 @@ export function ContactSection() {
                   id="c-topic"
                   value={topicIdx}
                   onChange={(e) => setTopicIdx(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-sm border border-[var(--color-line)] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] outline-none transition-colors focus:border-[var(--color-accent)]"
+                  className="mt-1.5 w-full rounded-sm border border-[var(--color-line)] bg-[var(--color-ground)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] outline-none transition-colors focus:border-[var(--color-accent)]"
                 >
                   {topics.map((topic, idx) => (
                     <option key={idx} value={idx}>
@@ -229,12 +259,12 @@ export function ContactSection() {
                 </label>
                 <textarea
                   id="c-msg"
-                  rows={4}
+                  rows={5}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t(uiCopy.contactSection.form.messagePlaceholder)}
-                  className="mt-1.5 w-full resize-none rounded-sm border border-[var(--color-line)] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] outline-none transition-colors focus:border-[var(--color-accent)]"
+                  className="mt-1.5 w-full resize-none rounded-sm border border-[var(--color-line)] bg-[var(--color-ground)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] outline-none transition-colors focus:border-[var(--color-accent)]"
                 />
               </div>
 
@@ -243,7 +273,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={submitState === 'sending'}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:opacity-60"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-hover)] disabled:opacity-60"
                   >
                     {submitState === 'sending'
                       ? t(uiCopy.contactSection.form.sending)
@@ -253,7 +283,7 @@ export function ContactSection() {
                   <>
                     <button
                       type="submit"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-hover)]"
                     >
                       <MessageSquare className="h-4 w-4" />
                       {t(uiCopy.contactSection.form.sendWhatsApp)}
@@ -261,7 +291,7 @@ export function ContactSection() {
                     <button
                       type="button"
                       onClick={handleSendEmail}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-[var(--color-line)] bg-white px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-[var(--color-line-strong)] bg-[var(--color-surface-raised)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                     >
                       <Mail className="h-4 w-4" />
                       {t(uiCopy.contactSection.form.sendEmail)}
@@ -271,12 +301,12 @@ export function ContactSection() {
               </div>
 
               {submitState === 'sent' && (
-                <p className="mt-3 text-xs font-medium text-[var(--color-accent)]">
+                <p className="mt-3 text-xs font-medium text-[var(--color-signal)]">
                   {t(uiCopy.contactSection.form.sentSuccess)}
                 </p>
               )}
               {submitState === 'error' && (
-                <p className="mt-3 text-xs font-medium text-[#9A3412]">
+                <p className="mt-3 text-xs font-medium text-[var(--color-accent)]">
                   {t(uiCopy.contactSection.form.sentError)}
                 </p>
               )}

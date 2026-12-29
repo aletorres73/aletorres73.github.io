@@ -13,13 +13,10 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonios"
-      className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-surface)] py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-surface-subtle)] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--color-accent)]">
-          {t(uiCopy.testimonialsSection.eyebrow)}
-        </p>
-        <h2 className="mt-3 font-display text-4xl leading-tight text-[var(--color-ink)] sm:text-5xl">
+        <h2 className="font-display text-3xl leading-tight font-bold text-[var(--color-ink)] sm:text-5xl">
           {t(uiCopy.testimonialsSection.title)}
         </h2>
 
@@ -27,7 +24,7 @@ export function TestimonialsSection() {
           {testimonials.map((item) => (
             <figure
               key={item.id}
-              className="flex flex-col justify-between rounded-md border border-[var(--color-line)] bg-[var(--color-paper)] p-6"
+              className="flex flex-col justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6"
             >
               <blockquote className="text-sm leading-relaxed text-[var(--color-ink)]">
                 “{t(item.quote)}”
