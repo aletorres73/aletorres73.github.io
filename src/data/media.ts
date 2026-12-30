@@ -40,7 +40,99 @@ import type { MediaItem } from '../types/portfolio'
  */
 export const projectMedia: Record<string, MediaItem[]> = {
   'wholesale-suite': [],
-  documed: [],
+  documed: [
+     {
+      type: 'image',
+      src: 'media/documed/inicio.png',
+      alt: {
+        es: 'Inicio de sesión en la aplicación DocuMed',
+        en: 'DocuMed app login screen',
+      },
+      caption: {
+        es: 'Pantalla de login para usuarios.',
+        en: 'Login screen for users.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/documed/inicio-2.png',
+      alt: {
+        es: 'Pantalla de inicio con resumen de turnos y recordatorios',
+        en: 'Home screen with weekly schedule and reminders',
+      },
+      caption: {
+        es: 'Pantalla de inicio con resumen de turnos y recordatorios.',
+        en: 'Home screen with weekly schedule and reminders',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/documed/turnos.png',
+      alt: {
+        es: 'Agenda semanal de turnos con recordatorio por WhatsApp',
+        en: 'Weekly appointment schedule with one-tap WhatsApp reminder',
+      },
+      caption: {
+        es: 'Agenda con recordatorio directo por WhatsApp.',
+        en: 'Schedule with one-tap WhatsApp reminder.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/documed/crear-paciente.png',
+      alt: {
+        es: 'Formulario para crear un nuevo paciente',
+        en: 'Form for creating a new patient',
+      },
+      caption: {
+        es: 'Registro de nuevo paciente con datos básicos y contacto.',
+        en: 'New patient registration with basic information and contact details.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/documed/entradas.png',
+      alt: {
+        es: 'Pantalla de entradas de pacientes',
+        en: 'Patient entry and exit screen',
+      },
+      caption: {
+        es: 'Registro de historial de paciente.',
+        en: 'Patient history log.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/documed/detalle-cliente.png',
+      alt: {
+        es: 'Detalle del paciente con historial de atención',
+        en: 'Patient details with medical history',
+      },
+      caption: {
+        es: 'Información detallada del paciente incluyendo su historial médico y citas.',
+        en: 'Detailed patient information including medical history and appointments.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/documed/caja.png',
+      alt: {
+        es: 'Pantalla de caja con resumen de cuenta de paciente.',
+        en: 'Cash register screen with patient account summary.',
+      },
+      caption: {
+        es: 'Resumen de ventas con detalles de transacciones del paciente.',
+        en: 'Sales summary with patient transaction details.',
+      },
+      device: 'phone',
+    }
+  ],
   'retail-pos': [
     {
       type: 'image',
