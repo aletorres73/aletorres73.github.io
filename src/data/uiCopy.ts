@@ -224,17 +224,17 @@ export const uiCopy = {
   aboutSection: {
     title: { es: 'Sobre mí', en: 'About' },
     lead: {
-      es: 'Soy Alejandro Torres. Estudio Ingeniería Electrónica en la UTN y me dedico al desarrollo de software en producción para mobile, web y escritorio.',
-      en: 'I am Alejandro Torres. I study Electronic Engineering at UTN and build production software for mobile, web, and desktop.',
+      es: 'Soy Alejandro Torres. Construyo software para mobile, web y escritorio, buscando que cada idea termine resolviendo algo real.',
+      en: 'I am Alejandro Torres. I build software for mobile, web, and desktop, focused on turning ideas into something that solves a real problem.',
     },
     paragraphs: [
       {
-        es: 'Comencé especializándome en aplicaciones Android con Kotlin y fui ampliando el trabajo hacia sistemas completos que integran mobile, web offline-first, escritorio y servicios en la nube con Firebase, sumando integraciones de pago e inteligencia artificial cuando resuelven una necesidad concreta.',
-        en: 'I started specializing in Android applications with Kotlin and expanded into complete systems spanning mobile, offline-first web, desktop, and Firebase cloud backends—integrating payments and AI wherever they solve a concrete need.',
+        es: 'Vengo del hardware y el bajo nivel. Durante años me tocó entender por qué fallaban las cosas y mantenerlas en marcha. Con el tiempo entendí que no me alcanzaba con reparar lo que ya existía: necesitaba cruzar la línea, sentarme a pensar un problema desde cero y darle forma a algo que antes no estaba. Razonar, tomar decisiones con criterio y construir ideas que realmente le resuelvan algo a una persona o a un negocio.',
+        en: "I come from hardware and low-level work. For years, my job was figuring out why things failed and keeping them running. Over time I realized fixing what already existed wasn't enough: I needed to cross the line, think through a problem from scratch, and shape something that wasn't there before. Reasoning, making thoughtful calls, and building ideas that genuinely help a person or a business.",
       },
       {
-        es: 'Mi perfil técnico se apoya en más de 7 años de experiencia previa en diagnóstico de sistemas complejos, redes, coordinación de laboratorio en Alcatel-Lucent Enterprise y servicio técnico de equipamiento médico en Med SRL. Esa base aporta método, orden y autonomía para llevar cada sistema desde el diseño hasta la operación diaria.',
-        en: 'My technical profile is backed by over 7 years of prior experience in complex systems diagnostics, networking, laboratory coordination at Alcatel-Lucent Enterprise, and medical equipment service at Med SRL. That background provides structure, method, and ownership from design through daily operation.',
+        es: 'Más de siete años en telecomunicaciones, equipamiento médico y coordinación de laboratorio me dejaron el orden, la constancia y la calma para sostener lo que importa. Pero lo que más me llena no es terminar el código ni tachar una tarea: es ver que eso que construimos funciona de verdad, y que alguien elige abrirlo todos los días porque le hace el trabajo un poco más fácil.',
+        en: "Over seven years in telecommunications, medical equipment, and lab coordination gave me the order, consistency, and calm to keep what matters running. Still, what fulfills me most isn't finishing the code or checking off a task—it's seeing that what we built actually works, and that someone chooses to open it every day because it makes their work a little easier.",
       },
     ],
     traits: [
