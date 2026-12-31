@@ -187,7 +187,99 @@ export const projectMedia: Record<string, MediaItem[]> = {
       device: 'browser',
     },
   ],
-  'feliapp-android': [],
+  'feliapp-android': [
+    {
+      type: 'image',
+      src: 'media/feliapp-android/stock.png',
+      alt: {
+        es: 'Catálogo de productos con rotación, margen, alertas de vencimiento y estado de stock',
+        en: 'Product catalog showing turnover, margins, expiry alerts, and stock levels',
+      },
+      caption: {
+        es: 'Control de stock en tiempo real con filtros de rotación, márgenes, alertas de vencimiento y reposición.',
+        en: 'Real-time inventory control with turnover filters, profit margins, expiry alerts, and restock cues.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/feliapp-android/ventas.png',
+      alt: {
+        es: 'Listado de pedidos y ventas con filtros por estado de cobro, retiro y cliente',
+        en: 'Orders and sales list filterable by payment status, pickup, and customer',
+      },
+      caption: {
+        es: 'Seguimiento de pedidos y ventas con filtros rápidos por estado de cobro, retiro y cliente.',
+        en: 'Order and sales tracking with quick filters for payment status, pickup, and customer.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/feliapp-android/clientes.jpg',
+      alt: {
+        es: 'Cuentas corrientes de clientes con búsqueda, filtros de deudores y saldos actualizados',
+        en: 'Customer credit accounts with search, debtor filters, and live balances',
+      },
+      caption: {
+        es: 'Gestión de cuentas corrientes con saldos al día, filtro de deudores y saldos a favor.',
+        en: 'Customer credit management with live balances, overdue debtor filters, and store credit.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/feliapp-android/finanzas.jpg',
+      alt: {
+        es: 'Dashboard financiero con ventas totales, efectivo, transferencias, consumo interno y gastos',
+        en: 'Financial dashboard with total sales, cash, transfers, internal consumption, and expenses',
+      },
+      caption: {
+        es: 'Resumen financiero por día, semana o mes: cobros por medio de pago, pendientes y gastos operativos.',
+        en: 'Daily, weekly, or monthly financial snapshot covering payment methods, receivables, and operating expenses.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/feliapp-android/gastos.jpg',
+      alt: {
+        es: 'Registro y filtrado de gastos operativos por categoría y medio de pago',
+        en: 'Operating expense tracking filterable by category and payment method',
+      },
+      caption: {
+        es: 'Control de gastos operativos por categoría (proveedores, insumos, sueldos) y medio de pago.',
+        en: 'Operating expense log categorized by supplier, supplies, and payroll across payment methods.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/feliapp-android/historial-compras.jpg',
+      alt: {
+        es: 'Historial de pedidos por proveedor con saldo de cuenta y estado de recepción y pago',
+        en: 'Supplier purchase history showing account balance, receipt status, and payment status',
+      },
+      caption: {
+        es: 'Historial completo por proveedor con saldo pendiente o a favor y seguimiento de pagos.',
+        en: 'Complete supplier history with running balance tracking and payment status controls.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/feliapp-android/detalle-compra.jpg',
+      alt: {
+        es: 'Detalle de compra recibida con desglose de artículos, costos por bulto y pagos registrados',
+        en: 'Received purchase detail showing itemized costs per pack and recorded payments',
+      },
+      caption: {
+        es: 'Detalle de cada compra recibida con cantidades, costos unitarios y pagos registrados.',
+        en: 'Detailed view of each received purchase with quantities, unit costs, and payment records.',
+      },
+      device: 'phone',
+    },
+  ],
   'mdc-sales': [
     {
       type: 'image',

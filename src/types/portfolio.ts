@@ -42,6 +42,7 @@ export interface ProjectArchitectureLayer {
 
 export interface Project {
   slug: string
+  hidden?: boolean
   channel: string
   shortName: string
   name: LocalizedText

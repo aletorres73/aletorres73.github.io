@@ -1,6 +1,6 @@
 import type { Project } from '../types/portfolio'
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: 'mdc-sales',
     channel: 'MDC',
@@ -403,6 +403,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'wholesale-suite',
+    hidden: true,
     channel: 'Wholesale',
     shortName: 'Wholesale',
     name: {
@@ -602,6 +603,8 @@ export const projects: Project[] = [
     },
   },
 ]
+
+export const projects: Project[] = allProjects.filter((p) => !p.hidden)
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug)

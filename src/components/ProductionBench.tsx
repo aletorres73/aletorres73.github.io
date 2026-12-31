@@ -44,9 +44,9 @@ export function ProductionBench() {
         </span>
       </div>
 
-      {/* 6-project selector */}
+      {/* 5-project selector */}
       <div
-        className="grid grid-cols-3 border-b border-[var(--color-line)] bg-[var(--color-ground)] sm:grid-cols-6"
+        className="grid grid-cols-3 border-b border-[var(--color-line)] bg-[var(--color-ground)] sm:grid-cols-5"
         role="tablist"
         aria-label={t(uiCopy.hero.benchHeader)}
       >
