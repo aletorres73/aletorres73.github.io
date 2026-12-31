@@ -12,6 +12,8 @@ const WAVEFORM_PATHS: Record<string, string> = {
     'M0 20 L22 20 L30 8 L38 28 L46 14 L54 20 L84 20 L92 6 L100 30 L108 16 L116 20 L160 20 L168 10 L176 26 L184 20 L240 20',
   'retail-pos':
     'M0 22 L18 22 L18 10 L42 10 L42 22 L66 22 L66 8 L96 8 L96 22 L120 22 L120 12 L152 12 L152 22 L184 22 L184 10 L212 10 L212 22 L240 22',
+  'feliapp-android':
+    'M0 22 L20 22 L28 14 L38 14 L46 22 L72 22 L80 6 L92 6 L100 22 L128 22 L136 11 L150 11 L158 22 L186 22 L194 9 L208 9 L216 22 L240 22',
   documed:
     'M0 20 Q15 6, 30 20 T60 20 T90 20 T120 20 T150 20 T180 20 T210 20 T240 20',
   'wholesale-suite':
@@ -42,9 +44,9 @@ export function ProductionBench() {
         </span>
       </div>
 
-      {/* 5-project selector */}
+      {/* 6-project selector */}
       <div
-        className="grid grid-cols-5 border-b border-[var(--color-line)] bg-[var(--color-ground)]"
+        className="grid grid-cols-3 border-b border-[var(--color-line)] bg-[var(--color-ground)] sm:grid-cols-6"
         role="tablist"
         aria-label={t(uiCopy.hero.benchHeader)}
       >

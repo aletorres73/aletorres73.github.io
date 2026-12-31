@@ -10,8 +10,8 @@ export const experienceTimeline: ExperienceItem[] = [
     company: 'Remoto · Proyectos a medida y productos SaaS',
     type: 'software',
     summary: {
-      es: 'Diseño, desarrollo end-to-end y mantenimiento de 5 sistemas activos en producción (MDC, FeliApp POS, DocuMed, Wholesale Stock & Order Suite y NanApp).',
-      en: 'End-to-end design, development, and maintenance of 5 live production systems (MDC, FeliApp POS, DocuMed, Wholesale Stock & Order Suite, and NanApp).',
+      es: 'Diseño, desarrollo end-to-end y mantenimiento de 6 sistemas activos en producción (MDC, FeliApp POS, FeliApp, DocuMed, Wholesale Stock & Order Suite y NanApp).',
+      en: 'End-to-end design, development, and maintenance of 6 live production systems (MDC, FeliApp POS, FeliApp, DocuMed, Wholesale Stock & Order Suite, and NanApp).',
     },
     highlights: [
       {
@@ -172,8 +172,8 @@ export const uiCopy = {
       en: 'Applications built for you and your work.',
     },
     subheadline: {
-      es: 'Soy Alejandro Torres, desarrollador de software (Kotlin, React/TypeScript y Firebase). Hoy mantengo 5 sistemas propios y a medida funcionando todos los días en comercios, fábricas y consultorios.',
-      en: 'I am Alejandro Torres, a software developer (Kotlin, React/TypeScript, Firebase). I currently maintain 5 custom and proprietary systems running daily across retail stores, factories, and independent practices.',
+      es: 'Soy Alejandro Torres, desarrollador de software (Kotlin, React/TypeScript y Firebase). Hoy mantengo 6 sistemas propios y a medida funcionando todos los días en comercios, fábricas y consultorios.',
+      en: 'I am Alejandro Torres, a software developer (Kotlin, React/TypeScript, Firebase). I currently maintain 6 custom and proprietary systems running daily across retail stores, factories, and independent practices.',
     },
     primaryCta: { es: 'Ver proyectos', en: 'View projects' },
     secondaryCta: { es: 'Contactar', en: 'Contact' },
@@ -187,8 +187,8 @@ export const uiCopy = {
       en: 'Production projects',
     },
     benchBadge: {
-      es: '5 en operación',
-      en: '5 active',
+      es: '6 en operación',
+      en: '6 active',
     },
     benchOpenCase: {
       es: 'Ver detalle',
@@ -216,7 +216,7 @@ export const uiCopy = {
           es: 'Apps móviles, web y de escritorio para ordenar ventas, stock, turnos, comisiones y cobros sin depender de planillas manuales.',
           en: 'Mobile, web, and desktop apps to streamline sales, inventory, scheduling, commissions, and billing without manual spreadsheets.',
         },
-        casesCta: { es: 'Ver los 5 sistemas', en: 'Explore 5 systems' },
+        casesCta: { es: 'Ver los 6 sistemas', en: 'Explore 6 systems' },
         demoCta: { es: 'Coordinar demo', en: 'Book walkthrough' },
       },
     },

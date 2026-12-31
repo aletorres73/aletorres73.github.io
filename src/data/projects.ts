@@ -48,8 +48,8 @@ export const projects: Project[] = [
       },
     ],
     summary: {
-      es: 'Centraliza fábricas, clientes, pedidos, facturas, cobranzas y comisiones. Combina una app Android (Kotlin/KMP, Compose, Koin, Ktor) con una aplicación de escritorio (Tauri, React, TypeScript, TanStack Query).',
-      en: 'Centralizes factories, clients, orders, invoices, collections, and commissions. Combines an Android app (Kotlin/KMP, Compose, Koin, Ktor) with a desktop client (Tauri, React, TypeScript, TanStack Query).',
+      es: 'Centraliza fábricas, clientes, pedidos, facturas, cobranzas y comisiones en una app móvil y una consola de escritorio sincronizadas. Agiliza la carga diaria y evita errores manuales en el seguimiento comercial.',
+      en: 'Centralizes factories, clients, orders, invoices, collections, and commissions across synced mobile and desktop apps. Speeds up daily entry and eliminates manual tracking errors.',
     },
     problem: {
       es: 'Los vendedores que representan a varias fábricas suelen pasar horas cargando facturas de forma manual, revisando comprobantes recibidos por WhatsApp y conciliando planillas para calcular sus comisiones.',
@@ -199,6 +199,106 @@ export const projects: Project[] = [
     inquirySubject: {
       es: 'Consulta por FeliApp POS — Punto de Venta y Stock',
       en: 'Inquiry about FeliApp POS — Retail POS & Inventory',
+    },
+  },
+  {
+    slug: 'feliapp-android',
+    channel: 'FeliApp',
+    shortName: 'FeliApp',
+    name: {
+      es: 'FeliApp — App Android de Gestión Comercial',
+      en: 'FeliApp — Android Retail Management App',
+    },
+    tagline: {
+      es: 'Gestión del comercio desde el celular, sincronizada en tiempo real con FeliApp POS: stock, alertas de reposición urgente, caja diaria, cuentas corrientes y placas promocionales listas para compartir.',
+      en: 'Manage your store from your phone, synced in real time with FeliApp POS: inventory, urgent restock alerts, daily cashflow, customer credit, and ready-to-share promotional flyers.',
+    },
+    sector: {
+      es: 'Comercio minorista (gestión móvil en tiempo real)',
+      en: 'Retail store (mobile real-time management)',
+    },
+    model: {
+      es: 'En uso diario junto a FeliApp POS · Distribución APK in-app',
+      en: 'Daily companion to FeliApp POS · In-app APK updates',
+    },
+    status: {
+      es: 'En producción · Android v2.8.1',
+      en: 'Live in production · Android v2.8.1',
+    },
+    categories: ['android', 'saas'],
+    platforms: [
+      { es: 'Android (Kotlin + Compose)', en: 'Android (Kotlin + Compose)' },
+      { es: 'ML Kit + ZXing', en: 'ML Kit + ZXing' },
+      { es: 'Firebase', en: 'Firebase' },
+    ],
+    highlightMetrics: [
+      {
+        label: { es: 'Operación desde el celular', en: 'Mobile-first operations' },
+        value: {
+          es: 'Stock por unidad o peso, pedidos pendientes y escaneo de códigos',
+          en: 'Unit/weight stock, pending orders, and barcode scanning',
+        },
+      },
+      {
+        label: { es: 'Automatización comercial', en: 'Commercial automation' },
+        value: {
+          es: 'Placas promocionales exportables con recorte de fondo (ML Kit)',
+          en: 'Exportable promo flyers with background removal (ML Kit)',
+        },
+      },
+    ],
+    summary: {
+      es: 'Lleva el control del local al bolsillo, conectado en vivo con la caja del mostrador. Permite detectar faltantes antes de quedarse sin stock, seguir pedidos pendientes y cuentas corrientes, revisar la caja diaria y crear placas promocionales listas para compartir.',
+      en: 'Brings store management to your pocket, synced live with the checkout counter. Spot low stock before running out, track pending orders and customer credit balances, check daily cashflow, and create ready-to-share promotional flyers.',
+    },
+    problem: {
+      es: 'Cuando el dueño o encargado no está frente a la caja del mostrador, necesita saber qué productos se están agotando, revisar pedidos pendientes, consultar saldos de clientes o armar promociones sin depender de planillas ni esperar a volver al local.',
+      en: 'Away from the checkout counter, store owners still need to spot urgent restocks, review pending orders, check customer credit balances, and publish promotions without spreadsheets or returning to the register.',
+    },
+    solution: {
+      es: 'Una app Android nativa con arquitectura modular (Hilt + ViewModels + repositorios sobre Firestore) que comparte el estado en tiempo real con el POS web, incorpora escáner de códigos (ZXing), recorte de imágenes con ML Kit para flyers y actualización automática de APK.',
+      en: 'A native Android app using modular architecture (Hilt + ViewModels + Firestore repositories) sharing real-time state with the web POS, including ZXing barcode scanning, ML Kit subject segmentation for flyers, and in-app APK updates.',
+    },
+    features: [
+      {
+        es: 'Control de inventario en vivo por unidad o peso, con escáner de códigos ZXing y reporte de reposición priorizado por rotación.',
+        en: 'Live unit/weight inventory with ZXing barcode scanning and turnover-prioritized restock reports.',
+      },
+      {
+        es: 'Gestión de pedidos, borradores, cobros parciales y seguimiento de estados desde el teléfono.',
+        en: 'Order creation, drafts, partial payment updates, and status tracking from mobile.',
+      },
+      {
+        es: 'Cuentas corrientes de clientes con historial de movimientos y resúmenes listos para compartir.',
+        en: 'Customer credit ledgers with transaction history and shareable balance summaries.',
+      },
+      {
+        es: 'Promociones, combos y generador de placas comerciales exportables con recorte de fondo via ML Kit.',
+        en: 'Promotions, combos, and exportable commercial flyer templates with ML Kit background cutout.',
+      },
+      {
+        es: 'Módulo de caja y finanzas diarias, configuración de parámetros de rotación y actualización in-app de versiones APK.',
+        en: 'Daily cashflow/finance module, turnover settings, and in-app APK release updater.',
+      },
+    ],
+    architecture: [
+      {
+        layer: { es: 'App Android Nativa', en: 'Native Android App' },
+        items: ['Kotlin, Jetpack Compose y Material 3', 'Hilt (DI), Navigation Compose y Coroutines'],
+      },
+      {
+        layer: { es: 'Visión y Utilidades', en: 'Vision & Utilities' },
+        items: ['ML Kit Subject Segmentation', 'ZXing Barcode Scanner y Coil'],
+      },
+      {
+        layer: { es: 'Nube y Observabilidad', en: 'Cloud & Observability' },
+        items: ['Firebase Firestore y Storage (sync con POS web)', 'Crashlytics y Analytics'],
+      },
+    ],
+    stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Hilt', 'Coroutines', 'ML Kit', 'Firebase'],
+    inquirySubject: {
+      es: 'Consulta por FeliApp — App Android de Gestión',
+      en: 'Inquiry about FeliApp — Android Management App',
     },
   },
   {

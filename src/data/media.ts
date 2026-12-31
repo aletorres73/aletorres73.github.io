@@ -187,6 +187,178 @@ export const projectMedia: Record<string, MediaItem[]> = {
       device: 'browser',
     },
   ],
-  'mdc-sales': [],
-  'pilates-studio': [],
+  'feliapp-android': [],
+  'mdc-sales': [
+    {
+      type: 'image',
+      src: 'media/mdc-sales/inicio-1.png',
+      alt: {
+        es: 'Panel principal con resumen mensual de pedidos, facturación, clientes y cobranza',
+        en: 'Main dashboard with monthly summary of orders, billing, clients, and collections',
+      },
+      caption: {
+        es: 'Resumen del mes en un vistazo: pedidos, facturación, clientes activos y estado de cobranza.',
+        en: 'Monthly snapshot at a glance: orders, billing, active clients, and collection status.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/mdc-sales/inicio-2.png',
+      alt: {
+        es: 'Listado de últimos pedidos y facturaciones recientes por cliente y marca',
+        en: 'Recent orders and invoices list grouped by client and brand',
+      },
+      caption: {
+        es: 'Seguimiento rápido de los últimos pedidos y facturas con estado de cobro y acceso directo.',
+        en: 'Quick tracking of recent orders and invoices with payment status and one-tap actions.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/mdc-sales/calendario.png',
+      alt: {
+        es: 'Agenda de pagos semanal con alertas de vencimientos urgentes',
+        en: 'Weekly payment calendar with urgent due-date alerts',
+      },
+      caption: {
+        es: 'Agenda de pagos semanal que destaca vencimientos urgentes de facturas y remitos.',
+        en: 'Weekly payment schedule highlighting urgent invoice and delivery-note due dates.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/mdc-sales/historial-pedidos.png',
+      alt: {
+        es: 'Historial de pedidos del cliente con opción de facturación directa',
+        en: 'Customer order history with direct invoicing action',
+      },
+      caption: {
+        es: 'Historial de pedidos por cliente con estado de facturación y acción de facturar directo.',
+        en: 'Per-client order history showing billing status and direct invoicing shortcuts.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/mdc-sales/detalle-pedido.png',
+      alt: {
+        es: 'Detalle de pedido con fábrica, segmento, artículos pedidos y facturas vinculadas',
+        en: 'Order detail showing factory, segment, ordered items, and linked invoices',
+      },
+      caption: {
+        es: 'Detalle completo del pedido con artículos, fábrica asignada y trazabilidad de facturas vinculadas.',
+        en: 'Full order breakdown with items, assigned factory, and linked invoice traceability.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/mdc-sales/detalle-factura.png',
+      alt: {
+        es: 'Detalle de factura con totales, descuento por pronto pago e historial de movimientos',
+        en: 'Invoice detail with totals, early-payment discount suggestion, and movement history',
+      },
+      caption: {
+        es: 'Control de factura con saldos, sugerencia automática de pronto pago e historial de movimientos.',
+        en: 'Invoice tracking with balances, automatic early-payment discount suggestion, and payment history.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/mdc-sales/catalogo-articulos.png',
+      alt: {
+        es: 'Formulario para dar de alta un nuevo artículo en el catálogo por marca y tipo de unidad',
+        en: 'Form to add a new catalog item by brand and unit type',
+      },
+      caption: {
+        es: 'Alta ágil de artículos en el catálogo por marca, variante, tipo de unidad y fábrica.',
+        en: 'Quick catalog item creation by brand, variant, unit type, and factory.',
+      },
+      device: 'phone',
+    },
+  ],
+  'pilates-studio': [
+    {
+      type: 'image',
+      src: 'media/pilates-studio/inicio-1.jpg',
+      alt: {
+        es: 'Pantalla de inicio con ocupación diaria de camas, alumnos activos y accesos rápidos',
+        en: 'Home screen with daily bed occupancy, active students, and quick actions',
+      },
+      caption: {
+        es: 'Resumen diario del estudio: camas ocupadas, alumnos activos, recuperos y alertas de vencimiento.',
+        en: 'Daily studio overview: bed occupancy, active students, make-up credits, and renewal alerts.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/pilates-studio/horarios.jpg',
+      alt: {
+        es: 'Agenda semanal con grilla de horarios y cupo fijo de 5 camas por clase',
+        en: 'Weekly schedule grid with a fixed 5-bed capacity per class',
+      },
+      caption: {
+        es: 'Grilla diaria con cupo fijo de 5 camas por turno e identificación visual de alumnos fijos.',
+        en: 'Daily schedule enforcing the 5-bed limit per slot with recurring-student badges.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/pilates-studio/alumnos.jpg',
+      alt: {
+        es: 'Listado de alumnos con días asignados, fecha de vencimiento y estado de cuota',
+        en: 'Student directory showing assigned days, expiry dates, and payment status',
+      },
+      caption: {
+        es: 'Directorio de alumnos con búsqueda rápida, días asignados y estado de cuota en tiempo real.',
+        en: 'Student directory with quick search, assigned days, and live tuition status.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/pilates-studio/compartir-alumno.jpg',
+      alt: {
+        es: 'Tarjeta compartible con resumen de cuota, clases y horarios del alumno para enviar por WhatsApp',
+        en: 'Shareable student card summarizing tuition, classes, and schedule for WhatsApp',
+      },
+      caption: {
+        es: 'Generación de tarjetas de resumen listas para compartir o enviar directo por WhatsApp.',
+        en: 'Ready-to-share student summary cards with one-tap WhatsApp delivery.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/pilates-studio/dashboard-finanzas.jpg',
+      alt: {
+        es: 'Panel de finanzas con ingresos cobrados, pendientes, métodos de pago y evolución mensual',
+        en: 'Finance dashboard with collected revenue, pending amounts, payment methods, and monthly trends',
+      },
+      caption: {
+        es: 'Control financiero mensual: porcentaje cobrado, desglose por medio de pago y evolución histórica.',
+        en: 'Monthly finance tracking: collection rate, payment-method breakdown, and historical revenue.',
+      },
+      device: 'phone',
+    },
+    {
+      type: 'image',
+      src: 'media/pilates-studio/vencimientos.jpg',
+      alt: {
+        es: 'Estado de cuenta filtrable con alertas de cuotas vencidas y botón de cobro rápido',
+        en: 'Filterable account status with overdue tuition alerts and quick-charge button',
+      },
+      caption: {
+        es: 'Seguimiento de vencimientos con filtros por estado y registro ágil de cobros.',
+        en: 'Due-date tracking with status filters and quick payment logging.',
+      },
+      device: 'phone',
+    },
+  ],
 }

@@ -360,6 +360,80 @@ export function ProjectMockup({ slug, compact = false }: ProjectMockupProps) {
     )
   }
 
+  if (slug === 'feliapp-android') {
+    return (
+      <div
+        data-ui="mockup-feliapp-android"
+        className="flex h-full w-full items-center justify-center bg-[var(--color-surface-subtle)] p-4 sm:p-6"
+      >
+        <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+            <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-2">
+              <span className="text-[11px] font-medium text-[var(--color-ink)]">
+                {lang === 'es' ? 'Reposición' : 'Restock'}
+              </span>
+              <span className="rounded-sm bg-[var(--color-accent-soft)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-accent)]">
+                Android
+              </span>
+            </div>
+            <div className="mt-2.5 space-y-2 text-[11px]">
+              {[
+                [lang === 'es' ? 'Críticos' : 'Urgent', '7', 'text-[var(--color-accent)]'],
+                [lang === 'es' ? 'Pedidos pend.' : 'Pending orders', '4', 'text-[var(--color-ink)]'],
+                [lang === 'es' ? 'Sync POS' : 'POS Sync', 'Live', 'text-[var(--color-signal)]'],
+              ].map(([label, val, color]) => (
+                <div key={label} className="flex items-center justify-between">
+                  <span className="text-[var(--color-ink-muted)]">{label}</span>
+                  <span className={`font-mono font-medium tabular-nums ${color}`}>{val}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+            <div className="border-b border-[var(--color-line)] pb-2">
+              <span className="text-[11px] font-medium text-[var(--color-ink)]">
+                {lang === 'es' ? 'Cuentas Corrientes' : 'Customer Credit'}
+              </span>
+            </div>
+            <div className="mt-2.5 space-y-1.5 text-[11px]">
+              {[
+                ['M. Gómez', '$ 14.200'],
+                ['L. Fernández', '$ 8.500'],
+                ['C. Díaz', '$ 0'],
+              ].map(([client, balance]) => (
+                <div
+                  key={client}
+                  className="flex items-center justify-between border-b border-[var(--color-line)]/50 pb-1 last:border-0"
+                >
+                  <span className="truncate pr-2 text-[var(--color-ink-secondary)]">{client}</span>
+                  <span className="font-mono text-[var(--color-ink)] tabular-nums">{balance}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+            <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-2">
+              <span className="text-[11px] font-medium text-[var(--color-ink)]">
+                {lang === 'es' ? 'Placas & Promos' : 'Flyers & Promos'}
+              </span>
+              <span className="font-mono text-[10px] text-[var(--color-signal)]">ML Kit</span>
+            </div>
+            <div className="mt-3 rounded-sm border border-dashed border-[var(--color-line-strong)] bg-[var(--color-ground)] p-2.5 text-center">
+              <p className="font-mono text-[10px] text-[var(--color-accent)]">
+                {lang === 'es' ? 'Combo Semana · -15%' : 'Weekly Combo · -15%'}
+              </p>
+              <p className="mt-1 text-[10px] text-[var(--color-ink-muted)]">
+                {lang === 'es' ? 'Exportar PNG → WhatsApp' : 'Export PNG → WhatsApp'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   if (slug === 'mdc-sales') {
     return (
       <div
